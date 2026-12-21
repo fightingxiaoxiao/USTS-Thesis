@@ -98,7 +98,7 @@ latexmk -xelatex demo.tex
 latexmk -xelatex showcase.tex
 ~~~
 
-默认按 Word 样式、毕业论文、开启封面和逐章编号展示。改为 `mode=spec` 可按项目中的本地撰写规范排版。`type=design` 切换为毕业设计，`cover=false` 关闭封面，`numbering=global` 改为全文连续编号。正式提交前请核对学院当届规定。
+默认按 Word 样式、毕业论文、开启封面和逐章编号展示。封面题名默认按纸张中线居中。将 `centertitle=true` 改为 `centertitle=false` 可恢复 Word 题名栏的居中方式。横线和边框保持原位。改为 `mode=spec` 可按项目中的本地撰写规范排版。`type=design` 切换为毕业设计，`cover=false` 关闭封面，`numbering=global` 改为全文连续编号。正式提交前请核对学院当届规定。
 
 ## 从示例取用代码
 

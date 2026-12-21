@@ -7,6 +7,7 @@
 \SetupKeyvalOptions{family=USTS,prefix=usts@}
 \DeclareStringOption[word]{mode}
 \DeclareBoolOption[true]{cover}
+\DeclareBoolOption[true]{centertitle}
 \DeclareBoolOption[true]{vectorlogo}
 \DeclareStringOption[strict]{fonts}
 \DeclareStringOption[chapter]{numbering}
@@ -190,13 +191,29 @@
 \newcommand\Urow[3]{\put(157,-#1){\makebox[75bp][l]{\bfseries#2}}\put(248,-#1){%
  \makebox[206bp]{\adjustbox{max width=202bp}{\Ukaiface#3}}%
  \put(-206,-4.8){\rule{206bp}{.5bp}}}}
+% 11 位学号用 15 磅字，数字只在水平方向缩至 80%。
+\newcommand\Ustudentfield{%
+  \ifdefempty{\U@studentid}{\Uboxfield{90}{113.5}{学号：}}{%
+    \Uboxfield{90}{113.5}{\kern-.5bp 学号：\kern-7.5bp%
+      \adjustbox{max width=66bp}{\scalebox{.8}[1]{\U@studentid}}}}}
 \newsavebox\Utitlebox
 \newcommand\makecover{\ifusts@cover
  \clearpage\Ucoverpagetrue\thispagestyle{empty}
- \sbox{\Utitlebox}{\vtop{\hsize=358.5bp\Ukaiface\Usize{15}{34.3}\centering\noindent\strut\U@covertitle\strut\par}}%
+ \sbox{\Utitlebox}{\vtop{%
+   \Ukaiface\Usize{15}{34.3}\centering
+   \ifusts@centertitle
+     % 第一行避开“题目”栏，第二行以横线右端为限，两行都关于纸张中线对称。
+     \hsize=\paperwidth
+     \parshape 2 129bp \dimexpr\paperwidth-258bp\relax
+       \dimexpr\paperwidth-487.5bp\relax \dimexpr975bp-\paperwidth\relax
+     \let\\\break
+   \else
+     \hsize=358.5bp
+   \fi
+   \noindent\strut\U@covertitle\strut\par}}%
  \ifdim\dp\Utitlebox>52bp\ClassError{uststhesis}{Cover title exceeds two lines}{Shorten the title or check manual breaks.}\fi
  \AddToShipoutPictureFG*{\AtPageUpperLeft{\begingroup\setlength{\unitlength}{1bp}\linethickness{.55bp}\normalfont\Usize{15}{18}%
- \Uboxfield{90}{113.5}{学号：\adjustbox{max width=61bp}{\U@studentid}}%
+ \Ustudentfield%
  \Uboxfield{402}{103.5}{成绩：\adjustbox{max width=50bp}{\U@grade}}%
  % 校名占原有六字的宽度，矢量稿等比缩放，中心距纸张顶端 197 bp。
  \ifusts@vectorlogo
@@ -207,7 +224,7 @@
  \put(0,-295.9){\makebox[\paperwidth]{\Usongface\Usize{35}{45}\Ucoverlabel{毕业\thesistype}}}%
  \put(78,-389.3){\Ukaiface\bfseries 题\hspace{15bp}目}%
  \put(129,-394.3){\rule{358.5bp}{.5bp}}\put(72,-428.6){\rule{415.5bp}{.5bp}}%
- \put(129,-389.3){\usebox{\Utitlebox}}%
+ \put(\ifusts@centertitle 0\else 129\fi,-389.3){\usebox{\Utitlebox}}%
  \put(166.45,-474.96){\Utypechars{性}\hspace{15bp}\Utypechars{质：毕业设计}\Ucheck{design}%
    \hspace{52.5bp}\Utypechars{毕业论文}\Ucheck{thesis}}%
  \Usongface\Urow{522.5}{院\hspace{30bp}系：}{\U@college}\Urow{551.3}{专\hspace{30bp}业：}{\U@major}%
