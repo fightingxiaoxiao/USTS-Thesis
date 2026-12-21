@@ -1,7 +1,15 @@
 % !TeX root = ../../showcase.tex
 \chapter{LaTeX 排版基础}\label{ch:setup}
 \section{LaTeX 简介}\label{sec:intro}
-LaTeX 是一种文档排版系统。用 Word 写论文时，在页面上选中文字、设置格式，就能立即看到效果，这就是“所见即所得”。用 LaTeX 时，先在 \texttt{.tex} 文件中写正文和排版命令，再由程序生成 PDF。这个过程叫作编译。
+论文定稿前，如果在第二章开头补一幅图，原来的图 2.1 就成了图 2.2。正文中有好几处引用了这幅图，怎样才能让这些图号一起更新？
+
+LaTeX 是一种文档排版系统。和 Word 一样，它可以用来撰写论文和技术报告。LaTeX 能按模板统一全文格式，自动更新编号和交叉引用，尤其适合编写图表、公式较多且需要反复修订的长文档。
+
+在 Word 中，直接在页面上编辑就能看到排版效果，这就是“所见即所得”。使用 LaTeX 时，先在扩展名为 \texttt{.tex} 的源文件中写正文，用命令标明章节、插图和引用。程序读取源文件，按模板排版并生成 PDF，这个过程叫作编译。
+
+以章标题为例。图\ref{fig:editing}（\subref{fig:editing-word}）中，选中第一行，单击 Word“开始”选项卡中的“标题 1”，就能应用预设的黑体、小三、加粗、居中等格式。
+
+图\ref{fig:editing}（\subref{fig:editing-latex}）中，第 4 行的 \cmd{chapter} 表示新的一章，花括号里只写章名。各章都用这条命令，模板就能统一设置标题格式。调整章节顺序后，重新编译，章号和目录也会随之更新。
 
 \begin{figure}[htbp]
   \centering
@@ -18,16 +26,16 @@ LaTeX 是一种文档排版系统。用 Word 写论文时，在页面上选中�
   \caption{章标题的排版过程}\label{fig:editing}
 \end{figure}
 
-\guideheading{设置章标题}
-图\ref{fig:editing}（\subref{fig:editing-word}）中，前两行起初都采用“正文”样式。选中第一行，在 Word 的“开始”选项卡中单击“标题 1”，第一行就变成了居中的章标题。
-
-样式可以保存一组排版设置。图中的“标题 1”采用黑体、小三、加粗、居中。右键单击“标题 1”并选择“修改”，就能统一调整使用该样式的所有章标题。
-
-图\ref{fig:editing}（\subref{fig:editing-latex}）中，第 4 行的 \cmd{chapter} 告诉 LaTeX 这是章标题。花括号里只写章名，下一行直接写正文。编译时，模板自动添加章号、设置格式。
-
 \clearpage
-\guideheading{插入图片}
-图\ref{fig:picture}展示了同一张图片的两种插入方法。两边的成稿中，图片都宽 8 厘米，在页面上水平居中，下方是图号和图名。
+插图也可以沿用同一套排版设置。以图\ref{fig:picture}中的湖景图为例，初稿里用的是草图，定稿时要换成清晰的原图。两张图都要排成 8 厘米宽，水平居中，图号和图名排在图片下方。
+
+在 Word 中，单击“插入”选项卡中的“图片”，选择 \texttt{showcase/art} 文件夹里的 \texttt{lake.png}。如图\ref{fig:picture}（\subref{fig:picture-word}）所示，在“图片格式”中设置宽度。将图片设为“嵌入型”，把图片所在的段落居中，再右键单击图片，选择“插入题注”。
+
+图\ref{fig:picture}（\subref{fig:picture-latex}）展示了 \texttt{photo.tex} 中的写法。第 7 行用 \cmd{centering} 让图片居中。第 8、9 行用 \cmd{includegraphics} 读入图片，方括号中的 \texttt{width=8cm} 指定宽度，花括号中写文件路径。换图时只改路径，编译后新图仍然居中，宽度仍为 8 厘米。
+
+第 10 行用 \cmd{caption} 写图名，图号由模板生成。要在下一章插入另一幅同样宽的图，可以复制第 6 至 12 行，只改文件路径、图名和第 11 行的标签。
+
+学完第\ref{sec:demo}节后，试着把 \texttt{8cm} 改成 \texttt{6cm}，重新编译，观察图片的大小和位置。
 
 \begin{figure}[htbp]
   \centering
@@ -44,60 +52,46 @@ LaTeX 是一种文档排版系统。用 Word 写论文时，在页面上选中�
   \caption{插入图片并设置格式}\label{fig:picture}
 \end{figure}
 
-\guideheading{在 Word 中设置图片格式}
-单击“插入”中的“图片”，从“此设备”选择 \texttt{showcase/art} 文件夹中的 \texttt{lake.png}。在“图片格式”中锁定纵横比，把宽度设为 8 厘米。
-
-将图片设为“嵌入型”，在“开始”选项卡中将图片所在的段落居中。右键单击图片，选择“插入题注”，在图号后输入“湖畔日出”。
-
-\guideheading{在 LaTeX 中指定图片文件和宽度}
-图\ref{fig:picture}（\subref{fig:picture-latex}）展示了 \texttt{photo.tex} 中的插图代码。第 7 行用 \cmd{centering} 让图片居中。第 8、9 行用 \cmd{includegraphics} 读入图片，方括号里的 \texttt{width=8cm} 指定宽度，花括号里是文件路径。第 10 行用 \cmd{caption} 写图名，图号由模板生成。
-
-学完第\ref{sec:demo}节后，把 \texttt{8cm} 改成 \texttt{6cm}，再编译 \texttt{photo.tex}。观察图片缩小后是否仍然居中。
-
 \clearpage
-\guideheading{更新目录和图号}
-修改章名后，目录也要更新。调整图片顺序后，正文中引用的图号也要随之改变。两种工具的操作见表\ref{tab:editors}。
+再看本节开头的问题。假设湖景图是第二章的第一幅图，正文中有三处引用。如果直接写“见图 2.1”，图号一变，就得找出这三处文字，逐一修改。
+
+在 LaTeX 中，可以给图片取一个固定的名字，称为标签。\texttt{photo.tex} 第 11 行的 \verb|\label{fig:lake}| 为湖景图设置了标签。在正文中输入“见图”，紧接着写 \verb|\ref{fig:lake}|，程序就能根据标签找到湖景图当前的编号。
+
+三处引用都用同一个标签。插入新图并重新编译后，湖景图的题注和三处引用都会从“图 2.1”变为“图 2.2”。同样的方法也适用于表格和公式。表\ref{tab:editors}列出了修改论文时的几个常见例子。
 
 \begin{table}[htbp]
   \centering
-  \caption{修改论文时的常用操作}\label{tab:editors}
+  \caption{修改源文件后重新编译的效果}\label{tab:editors}
   \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
     \toprule
-    写作任务 & Word & LaTeX（本模板） \\
+    写作任务 & 源文件中的操作 & 重新编译后的结果 \\
     \midrule
-    修改章名 & 修改标题，更新整个目录 & 修改 \cmd{chapter} 中的章名 \\
-    调整插图顺序 & 移动图片及题注，更新域 & 移动整个 \texttt{figure} 环境 \\
-    引用图号 & 用“交叉引用”插入图号 & 用 \cmd{ref} 引用图片的标签 \\
+    修改章名 & 改写 \cmd{chapter} 中的章名 & 章标题和目录同步更新 \\
+    更换图片 & 修改图片文件的路径 & 保留指定的宽度和对齐方式 \\
+    调整图序 & 移动整个 \texttt{figure} 环境 & 图号和交叉引用同步更新 \\
     \bottomrule
   \end{tabularx}
 \end{table}
-
-在 \texttt{photo.tex} 中，修改第 9 行的文件路径即可换图，原有的宽度和居中设置仍然生效。如果在湖景图前面插入新图，湖景图的编号就会改变。手动输入的图号不会随之更新，所以正文中要用交叉引用。
-
-在 Word 中，右键单击交叉引用，选择“更新域”。在 LaTeX 中，第 11 行用 \cmd{label} 为湖景图设置了标签 \texttt{fig:lake}。在正文中写“见图”并紧跟 \verb|\ref{fig:lake}|，重新编译后就能看到新的图号。
 
 \section{下载模板}
 点击\guidelink{https://codeload.github.com/fightingxiaoxiao/USTS-Thesis/zip/refs/heads/main}{直接下载 ZIP}，也可在\guidelink{https://github.com/fightingxiaoxiao/USTS-Thesis}{项目主页}点击 \texttt{Code}，选择 \texttt{Download ZIP}。如果校园网打不开下载链接，可换用手机热点，或用老师发的压缩包。
 
 解压后，找到同时放有 \texttt{demo.tex} 和 \texttt{install} 文件夹的目录，保留全部文件。
 
-\guideheading{从哪个文件开始？}
 \texttt{demo.tex} 是第一份练习，打开它可以看到图\ref{fig:editing}中的六行代码。接着用 \texttt{hello.tex} 练习修改正文，用 \texttt{photo.tex} 练习插图。正式写论文时，打开学生写作包中的 \texttt{main.tex}，填写封面信息，再分章写作。
 
 \clearpage
 \section{配置 LaTeX 环境}\label{sec:environment}
-按系统选择一种安装方法。已安装的同学直接检查版本。
+首次安装时任选一种方法。已安装的同学可直接检查版本。
 
-\guideheading{用一条命令安装（推荐）}
-脚本从\guidelink{https://mirrors.tuna.tsinghua.edu.cn/help/CTAN/}{清华大学 TUNA 镜像站}下载并校验安装包。请保持联网。
+\guideheading{命令行安装}
+模板提供了安装脚本，可从\guidelink{https://mirrors.tuna.tsinghua.edu.cn/help/CTAN/}{清华大学 TUNA 镜像站}下载并校验安装包。请保持联网。
 
-\guideheading{Windows 安装 TeX Live}
-打开存放 \texttt{demo.tex} 的文件夹，在地址栏输入 \texttt{cmd}，按回车。把下面这行命令复制到新窗口，按回车。安装程序和宏包都从清华镜像下载。
+在 Windows 上安装 TeX Live，先打开存放 \texttt{demo.tex} 的文件夹，在地址栏输入 \texttt{cmd}，按回车。将下面的命令复制到新窗口，按回车。
 \terminalcommand[Windows]{windows}
-\guideheading{macOS 安装 MacTeX}
-按 Command + 空格键，搜索并打开“终端”。输入 \texttt{cd} 和一个空格，把存放 \texttt{demo.tex} 的文件夹拖进窗口，按回车。再运行下面这行命令。提示输入管理员密码时，直接输入并按回车，屏幕上不会显示字符。
+在 macOS 上安装 MacTeX，先按 Command + 空格键，搜索并打开“终端”。输入 \texttt{cd} 和一个空格，把存放 \texttt{demo.tex} 的文件夹拖进窗口，按回车。再运行下面这行命令。提示输入管理员密码时，直接输入并按回车，屏幕上不会显示字符。
 \terminalcommand[macOS]{macos}
-\guideheading{也可以手动安装}
+\guideheading{手动安装}
 Windows 用户可从\guidelink{https://mirrors.tuna.tsinghua.edu.cn/CTAN/systems/texlive/Images/}{清华镜像}下载 \texttt{texlive.iso}。双击打开，在虚拟光驱中运行 \texttt{install-tl-windows.bat}，保留默认选项，点击“安装”。
 
 macOS 用户可下载 \guidelink{https://mirrors.tuna.tsinghua.edu.cn/CTAN/systems/mac/mactex/MacTeX.pkg}{MacTeX.pkg}，双击安装包，按提示完成安装。
@@ -111,18 +105,15 @@ macOS 用户可下载 \guidelink{https://mirrors.tuna.tsinghua.edu.cn/CTAN/syste
 \section{编译示例文件}\label{sec:demo}
 用文本编辑器打开 \texttt{demo.tex}，先看看这六行代码。第 4 行花括号里的文字就是章名。第一次编译时，保留文件原样。
 \codefile{示例文件}{demo.tex}
-\guideheading{进入模板文件夹}
 Windows 用户在放着 \texttt{demo.tex} 的文件夹地址栏输入 \texttt{cmd}，按回车。macOS 用户在终端输入 \texttt{cd} 和一个空格，将这个文件夹拖入终端，按回车。
 
-\guideheading{生成第一份 PDF}
-输入下面这行命令，按回车，等待编译结束。
+进入模板文件夹后，输入下面这行命令，按回车，等待编译结束。
 \terminalcommand{demo}
 打开同一文件夹里新生成的 \texttt{demo.pdf}。看到“我的第一篇论文”就说明编译成功了。图\ref{fig:editing}只展示正文区域，完整练习页上方还有页眉和“预览稿”标记。
 
 若找不到 \texttt{demo.tex}，请确认当前文件夹里能直接看到它。
 
-\guideheading{使用 VS Code（可选）}
-安装 \guidelink{https://code.visualstudio.com/download}{VS Code}，在“扩展”中安装 James Yu 发布的 \guidelink{https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop}{LaTeX Workshop}。
+也可以在编辑器里完成编译。安装 \guidelink{https://code.visualstudio.com/download}{VS Code}，在“扩展”中安装 James Yu 发布的 \guidelink{https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop}{LaTeX Workshop}。
 
 用“打开文件夹”选中包含 \texttt{demo.tex} 的文件夹，再打开 \texttt{demo.tex}。
 
@@ -134,16 +125,13 @@ Windows 用户在放着 \texttt{demo.tex} 的文件夹地址栏输入 \texttt{cm
 \codefile{最小示例}{hello.tex}
 前两行选用论文模板，跳过封面并开启预览。正文写在 \verb|\begin{document}| 和 \verb|\end{document}| 之间。这个例子里，正文只有第四行。
 
-\guideheading{第一次编译}
 先不修改文件。回到刚才的终端，输入下面的命令，按回车。
 \terminalcommand{hello}
 打开 \texttt{hello.pdf}。正文里应该只有一句话。
 \par\begin{center}Hello, World!\end{center}
 
-\guideheading{改一句话，再编译一次}
 把第四行的 \texttt{Hello, World!} 换成“你好，苏州科技大学！”，保存文件。回到终端，按一次向上方向键调出上一条命令，再按回车。
 
 重新打开 \texttt{hello.pdf}。看到自己写的中文，就完成了第一次修改。以后每次改完文字，都要先保存，再编译，才能在 PDF 里看到新内容。
 
-\guideheading{接下来写什么}
-试着把 \texttt{demo.tex} 中的“我的第一篇论文”改成自己的章名，再运行第\ref{sec:demo}节的命令。正式写论文时，从学生写作包的 \texttt{main.tex} 开始。需要插图、表格或公式时，按目录查找对应示例即可。
+熟悉编译步骤后，试着把 \texttt{demo.tex} 中的“我的第一篇论文”改成自己的章名，再运行第\ref{sec:demo}节的命令。正式写论文时，从学生写作包的 \texttt{main.tex} 开始。需要插图、表格或公式时，按目录查找对应示例即可。
