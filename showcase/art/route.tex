@@ -1,0 +1,30 @@
+% 以研究问题为起点，分成两种计算方法，再汇合到同一结论。
+\begin{tikzpicture}[
+  black,guide fine,>=Stealth,x=1cm,y=1cm,every node/.style={font=\Usmall,align=center},
+  stage/.style={anchor=east,font=\Usmall\Uheiface},
+  wide/.style={minimum width=94mm,minimum height=10mm,draw=black},
+  method/.style={minimum width=44mm,minimum height=16mm,draw=black},
+  result/.style={minimum width=44mm,minimum height=10mm,draw=black},
+  pathline/.style={draw=black,guide main,->}]
+  \node[stage] at (-5.3,0) {提出问题};
+  \node[stage] at (-5.3,-1.6) {整理数据};
+  \node[stage] at (-5.3,-3.8) {并行计算};
+  \node[stage] at (-5.3,-5.75) {核对结果};
+  \node[stage] at (-5.3,-7.8) {解释差异};
+  \node[wide] (question) at (0,0) {较大的单次偏差对两种指标的影响有何不同？};
+  \node[wide] (data) at (0,-1.6) {统一单位，计算六个偏差并保留全部记录};
+  \node[method] (mae) at (-2.5,-3.8) {平均绝对误差\\取绝对值后求平均};
+  \node[method] (rmse) at (2.5,-3.8) {均方根误差\\平方后求平均，再开方};
+  \node[result] (a) at (-2.5,-5.75) {$0.317\,\mathrm{cm}$};
+  \node[result] (b) at (2.5,-5.75) {$0.474\,\mathrm{cm}$};
+  \node[wide] (end) at (0,-7.8) {结合第六条记录，解释平方运算对较大偏差的权重};
+  \draw[pathline] (question) -- (data);
+  \coordinate (split) at (0,-2.55);
+  \draw[black,guide main] (data) -- (split);
+  \draw[pathline] (split) -| (mae);
+  \draw[pathline] (split) -| (rmse);
+  \draw[pathline] (mae) -- (a);
+  \draw[pathline] (rmse) -- (b);
+  \draw[pathline] (a) -- (a |- end.north);
+  \draw[pathline] (b) -- (b |- end.north);
+\end{tikzpicture}

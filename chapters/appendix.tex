@@ -1,0 +1,17 @@
+% !TeX root = ../main.tex
+\chapter{不同预制完工时点的工期计算}\label{app:cases}
+固定基础施工的完工时点为第10天，安装持续4天。表\ref{tab:cases}逐行列出代入式\eqref{eq:finish}的结果。表中时间单位均为天。
+% 若表格跨页，续页右上角显示续表号并重复表头。
+\newcommand\CaseHeader{\toprule 预制完成 & 安装开始 & 项目完成 & 工期偏差 \\ \midrule}
+\begin{longtable}{@{}rrrr@{}}
+ \caption{预制完工时点对项目工期的影响}\label{tab:cases}\\
+ \CaseHeader\endfirsthead
+ \Ucontinued{4}{\CaseHeader}\endhead
+ \bottomrule\endfoot
+ 7 & 10 & 14 & 0 \\
+ 8 & 10 & 14 & 0 \\
+ 9 & 10 & 14 & 0 \\
+ 10 & 10 & 14 & 0 \\
+ 11 & 11 & 15 & 1 \\
+ 12 & 12 & 16 & 2 \\
+\end{longtable}

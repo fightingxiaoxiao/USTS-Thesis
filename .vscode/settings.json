@@ -1,0 +1,15 @@
+{
+  "latex-workshop.latex.tools": [
+    {
+      "name": "usts-local",
+      "command": "latexmk",
+      "args": ["-xelatex", "-interaction=nonstopmode", "-file-line-error", "-halt-on-error", "%DOC%"]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    { "name": "苏科大论文（XeLaTeX + Biber）", "tools": ["usts-local"] }
+  ],
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.autoBuild.run": "never",
+  "latex-workshop.view.pdf.viewer": "tab"
+}

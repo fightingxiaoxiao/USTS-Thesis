@@ -1,0 +1,16 @@
+% !TeX root = ../../showcase.tex
+\chapter{三线表与跨页续表}\label{ch:tables}
+\section{表题、单位与列对齐}
+表\ref{tab:observations}把单位放入表头，数字按列右对齐。以 $\delta=0.5\,\mathrm{cm}$ 代入式\eqref{eq:flag}，只有第六个采样点需要复核。表格用三条横线区分表头和数据\cite{booktabs}。
+\renderexample{table}
+\snippet{table}
+\section{跨页表格}
+长表直接使用 \texttt{longtable} 环境\cite{longtable}，不要放入浮动体。续页用 \cmd{Ucontinued} 重复表号和列名。见\appendixref{app:index}的表\ref{tab:commands}。
+
+\clearpage
+\section{给长表设置两种表头}\label{sec:continued}
+长表首页和续页使用同一组列名。下面的三列表可以直接编译。继续添加数据行，直到表格自然跨页，就能看到续表号和重复的列名。
+\samplepair{long}
+\section{从三列扩展到四列}
+命令 \cmd{Ucontinued} 的第一个参数是总列数，第二个参数是列名与横线。若把表\ref{tab:mini}扩展为四列，应同时修改列格式、表头、每行数据及续表的列数。下面摘录了\appendixref{app:index}中四列索引表的开头。
+\codefile[firstline=5,lastline=12]{四列长表的表头}{showcase/chapters/index.tex}

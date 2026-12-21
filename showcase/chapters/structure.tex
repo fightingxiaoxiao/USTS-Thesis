@@ -1,0 +1,12 @@
+% !TeX root = ../../showcase.tex
+\chapter{摘要、标题层级与交叉引用}\label{ch:structure}
+\section{前置页与正文}
+\cmd{frontmatter} 开启前置页的罗马页码，\cmd{mainmatter} 从数字 1 开始正文。中英文摘要分别接收正文和关键词两个参数。文件顺序见下例。
+\codefile{前置页结构}{showcase/snippets/front.tex}
+
+\section{层级与定位}
+本节演示如何从节标题进入下一级。用 \cmd{section} 创建节，用 \cmd{subsection} 创建小节。标题后加标签即可引用编号和页码。中文写作与文档结构可参阅相关教材\cite{liu2013,lamport1994}。
+\samplepair{headings}
+\section{段落与脚注}
+正文采用小四号字，首行缩进两字。源文件里空一行即可开始新段。补充说明可以放在脚注中，文献出处则用引用命令标注。
+\samplepair{footnote}

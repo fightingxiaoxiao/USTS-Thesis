@@ -1,0 +1,123 @@
+# 苏州科技大学本科毕业论文排版展示模板
+
+## 第一次用模板生成 PDF
+
+1. [下载模板 ZIP](https://github.com/fightingxiaoxiao/USTS-Thesis/archive/refs/heads/main.zip)，解压整个文件夹。首次使用时，Windows 用户安装完整版 [TeX Live](https://www.tug.org/texlive/windows.html)，macOS 用户安装 [MacTeX](https://www.tug.org/mactex/)。
+2. 找到 `demo.tex`，在它所在的文件夹打开终端。输入 `latexmk -xelatex demo.tex`，按回车。打开新生成的 `demo.pdf`，查看章标题“我的第一篇论文”。
+3. 运行 `latexmk -xelatex hello.tex`，打开 `hello.pdf`。用文本编辑器把 `hello.tex` 里的 `Hello, World!` 改成“你好，苏州科技大学！”，保存后再运行同一条命令。重新打开 PDF，看看正文是否已经换成中文。
+
+**怎样在文件夹里打开终端？** Windows 用户在文件夹地址栏输入 `cmd`，按回车。macOS 用户打开“终端”，输入 `cd` 和一个空格，把文件夹拖进终端窗口，再按回车。
+
+两个练习都跳过封面，页顶会显示“预览稿”。练习时保留全部文件，无需修改字体设置。
+
+打开根目录的 **showcase.pdf**，第 1 章在 PDF 第 6、7 页。独立展示包供练习和查阅。正式写论文时，可从上面的下载链接取得包含 `main.tex` 的完整写作模板。
+
+## 关于展示稿
+
+本册沿用项目中的 uststhesis.cls。正文围绕 LaTeX 的用法组织，六条模拟采样记录只用于演示排版。蓝色教学框、演示图的配色和讲解段落仅用于本册。第 9.3 节示范可供学生论文使用的黑白代码样式。封面资料是占位信息，译文和外文原文是为演示撰写的短文。提交时请按所在学院的要求替换。
+
+## 重新编译整本展示稿
+
+1. 先打开根目录的 **showcase.pdf**。点目录中的标题跳到示例。附录 C 还可按命令查找，点最后一列的页码跳到相应位置。
+2. 在 Windows 安装完整 TeX Live，或在 macOS 安装 MacTeX。示例在 TeX Live 2026 上编译，需 XeLaTeX、latexmk 和 Biber。请保持 Biber 与 BibLaTeX 版本匹配。
+3. 正式模式需要宋体 SimSun、黑体 SimHei、Times New Roman 的常规、斜体、粗体与粗斜体，以及封面使用的 KaiTi_GB2312。模板未附带商业字体。缺字体时可在入口文件里显式改用 `fonts=preview`，预览页会有标记。内置的外部插图已编译，无需重复生成。
+4. 在包含 showcase.tex 的目录打开终端，执行下面的命令。用 VS Code 时打开整个目录，选中 showcase.tex 后使用 LaTeX Workshop 的编译按钮。
+
+~~~sh
+latexmk -xelatex showcase.tex
+~~~
+
+默认按 Word 样式、毕业论文、开启封面和逐章编号展示。改为 `mode=spec` 可按项目中的本地撰写规范排版。`type=design` 切换为毕业设计，`cover=false` 关闭封面，`numbering=global` 改为全文连续编号。正式提交前请核对学院当届规定。
+
+## 从示例取用代码
+
+行内代码、选项名与取值、命令、文件路径和代码框中的西文使用 TeX Live 自带的等宽字体 Latin Modern Mono，设置在 `showcase/preamble.tex`。普通正文、标题和公式沿用文档类的字体。
+
+蓝色教学框采用白底黑字和群青色圆角细框。标题嵌在框的左上方，文件路径嵌在右上方。代码行距为 15 磅，块前、块后各留 12 磅。连续代码块之间保留一份间距。框线颜色由 `showcase/colors.tex` 中的 `CodeRule` 指定。代码向下的补偿量由 `showcase/preamble.tex` 中的 `\GuideCodeShift` 指定，默认 1.5 磅。调整这两项不会改变框高。
+
+终端命令框右上方标明适用系统，其余代码框标明相对入口文件的路径。优先从对应文件直接复制，可避免从 PDF 复制时丢失反斜线、缩进或数学符号。一个代码框只显示局部行时，完整上下文也在该文件内。多个章节使用同一份代码分别完成展示和排版。
+
+| 章节 | 主要文件 | 用途 |
+|---|---|---|
+| 1 | demo.tex、hello.tex | 下载模板、编译示例、修改第一句话 |
+| 2 | showcase/chapters/structure.tex | 前置页、标题、脚注和交叉引用 |
+| 3 | showcase/snippets/residual.tex、metrics.tex、cases.tex、matrix.tex、align.tex | 独立公式、多行对齐、分段、矩阵与引用 |
+| 4 | showcase/snippets/insert.tex、panels.tex、subref.tex | 外部图片、子图、子图引用 |
+| 5 | showcase/snippets/curve.tex、showcase/art/samples.csv | 从 CSV 绘制坐标曲线 |
+| 6 | showcase/snippets/table.tex、long.tex | 三线表、跨页表头与续表 |
+| 7 | showcase/art/flow.tex、showcase/snippets/flow.tex | 修改判断条件、分支和汇合箭头 |
+| 8 | showcase/art/route.tex、showcase/snippets/route.tex | 修改技术路线的阶段、方法与结果 |
+| 9 | showcase/snippets/ 下的 algorithm.tex、check.py、codefile.tex 和 inlinecode.tex | 伪代码、外部源文件及直接输入的程序 |
+| 10 | showcase/sources.bib、showcase/snippets/cite.tex | 图书、期刊和在线资料，单篇、多篇和重复引用 |
+| 文末 | showcase/chapters/ | conclusion、thanks、translation、original 和 index 各为一个 .tex 文件 |
+
+只取公式、图表或伪代码时，复制 snippets 下相应文件的内容。示例中的 `\snippet`、`\renderexample`、`\samplepair` 和 `\codefile` 是本册的展示命令，无需写入正式论文。复制带标签的片段后检查标签是否重名，同时更新引用。部分代码框按行号截取文件，增删这些文件的行时请同步检查 firstline 和 lastline。
+
+### 学生论文的程序清单
+
+第 9.3 节演示 `ustscode.sty`。学生包已随附该文件。将其放在入口文件旁，在导言区写 `\usepackage{ustscode}`。采用白底黑字、上下横线、灰色行号和上置题名。程序按独立序列编号，跟随文档类的分章或全文编号设置。此样式为可选建议。
+
+- 直接写程序时，复制 `showcase/snippets/inlinecode.tex`。用 `代码\ref{code:mae}` 引用它。
+- 从源文件读取时，复制 `showcase/snippets/codefile.tex`，将路径替换为自己的源文件路径。学生包中的示例文件为 `code/check.py`。
+- 两种写法都可加 `[numbers=none]` 隐藏行号。选取文件中的一段可用 `[firstline=2,lastline=3]`。编译不会执行程序。
+
+### 展示稿配色
+
+展示稿只用群青和朱红两种强调色。配色集中在 `showcase/colors.tex`，仅用于本册的代码示例和图形。学校校名、封面、页眉、正文和表格沿用原模板样式。
+
+| 颜色 | LaTeX 名称 | 用途 |
+|---|---|---|
+| 群青 `#153DA6` | `GuideBlue` | 代码框线、嵌题、命令、参考位置 |
+| 朱红 `#CC3218` | `GuideRed` | 采样位置与偏差 |
+| 黑、白、灰 | `black`、`white`、`CodePath`、`GuideGrid`、`GuideBand` | 文字、坐标轴、公共箭头、纸面、文件路径、网格和通过区间 |
+
+数据图里，参考位置用虚线，采样位置用实线和圆点。流程图和技术路线图的文字、边框、连线和箭头均为纯黑色。流程图用“是”和“否”标明分支，技术路线图用左右两列分别列出方法和结果。黑白打印时可按线型、标记和标签辨认。
+
+改色后请在 `showcase/art` 目录运行 `xelatex axis.tex` 更新图 4.1，再从根目录编译展示稿。流程图与技术路线图分别在 `showcase/art/flow.tex` 和 `showcase/art/route.tex` 内固定使用黑色，不随强调色变化。其余图形随正文编译。
+
+### 展示图的线宽
+
+代码框与示例插图使用 `showcase/lines.tex` 中的三档线宽。它们复用原模板中已经出现的数值，不改变封面、页眉、脚注、三线表或公式的排版。线宽用 PDF 磅（bp）表示。
+
+| TikZ 样式 | 线宽 | 参照 | 用途 |
+|---|---:|---|---|
+| `guide fine` | 0.55 磅 | 封面信息框 | 代码框、普通节点框、尺寸线、刻度、浅色网格 |
+| `guide main` | 0.72 磅 | 页眉横线 | 坐标轴、连接箭头、判断框、参考线 |
+| `guide bold` | 0.96 磅 | 三线表顶线和底线 | 采样曲线和偏差线段 |
+
+本册已在导言区载入这些样式。在其他文档中使用时，先加载 TikZ，再依次写 `\input{showcase/colors}` 和 `\input{showcase/lines}`。例如 `\draw[guide main,->] (0,0) -- (2,0);`。图 4.1 以原尺寸插入，避免缩放改变线宽。若单独调整这张插图的大小，可修改 `axis.tex` 中的坐标单位并重新编译图片。
+
+### 绘图与算法依赖
+
+- 文档类已提供数学环境、graphicx、TikZ、booktabs、longtable 和文献样式。附加宏包和 TikZ 库集中在 `showcase/preamble.tex`。复制绘图代码时，带上 `showcase/colors.tex`、`showcase/lines.tex` 和相应图形文件。
+- 并排子图使用 subcaption。曲线需要 pgfplots。流程图使用 arrows.meta、positioning 和 shapes.geometric，路线图使用 arrows.meta 与 calc。
+- 伪代码使用 algpseudocode。逐字读取代码使用 fvextra。编译论文无需 Python 或 shell-escape。若需核对示例中的筛选逻辑，可单独运行下列命令，预期输出为 [6]。
+
+~~~sh
+python3 showcase/snippets/check.py
+~~~
+
+### 修改示例数据和图片
+
+图中的位置单位为厘米，时间单位为秒。CSV 的 t、x、e 三列分别为时间、位置、偏差。参考速度为每秒 2 厘米，偏差按 e = x − 2t 计算。图的实线读取 CSV 的前两列。表格、Python 示例、图中标注和正文中的数值为教学用的独立写法。若改动数据，请同时更新这些位置。
+
+图 4.1 演示插入现成的矢量 PDF。需改图时进入 showcase/art，运行 `xelatex axis.tex` 重新生成 axis.pdf。其他图直接由入口文件编译。外文原件可存为 showcase/art/original.pdf，附录 B 会切换为逐页插入原件的方式。
+
+## 版式参数备查
+
+封面字段在 `showcase.tex` 的 `\thesissetup` 中填写。中文章、节、小节标题依次为小三号、四号、小四号黑体加粗，西文和数字使用 Times New Roman。编号章标题首行基线距纸张顶端 100 磅。正文小四号宋体，基线间距 23.4 磅。图题和表题用五号宋体，图题在下，表题在上。参考文献用五号字，行距 18 磅。
+
+两种模式均使用 A4 纸，封面不印页码。页眉末尾的“毕业论文”或“毕业设计”随 `type` 切换。
+
+| 项目 | Word 样式模式 | 规范模式 |
+|---|---|---|
+| 上、下边距 | 25.4 mm、25.4 mm | 32 mm、30 mm |
+| 左、右边距 | 31.75 mm、31.75 mm | 30 mm、25 mm |
+| 页眉开头 | 苏州科技大学本科生 | 苏州科技大学本科 |
+| 页码字号 | 9 磅 | 五号（10.5 磅） |
+
+## 资料与许可
+
+章节组织参考 [ThuThesis 示例入口](https://github.com/tuna/thuthesis/blob/master/thuthesis-example.tex)和 [SJTUThesis 示例模板](https://github.com/sjtug/SJTUThesis)。本册的代码、图形和示例短文按本项目文档类编写。参考文献详见 showcase/sources.bib。
+
+根目录保留 [biblatex-gb7714-2015](https://ctan.org/pkg/biblatex-gb7714-2015) 的三套样式文件和原作者声明，vendor 保存原发行包。校名矢量稿沿用模板的[学校视觉标识](https://www.usts.edu.cn/xxgk/xxbs.htm)。本展示稿供学习和写作参考。

@@ -1,0 +1,19 @@
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=.94\linewidth,height=6.2cm,
+      xlabel={时间 $t$ / s},ylabel={位置 $x$ / cm},
+      xmin=-.2,xmax=5.3,ymin=-.55,ymax=12,
+      xtick={0,...,5},ytick={0,2,...,12},grid=major,
+      grid style={GuideGrid,guide fine},tick style={guide fine},
+      axis line style={guide main},legend pos=north west,
+      legend style={draw=none},tick align=outside]
+      \addplot[GuideBlue,dashed,guide main,domain=0:5] {2*x};
+      \addlegendentry{参考直线}
+      \addplot[GuideRed,guide bold,mark=*,mark size=2.3pt]
+        table[x=t,y=x,col sep=comma] {showcase/art/samples.csv};
+      \addlegendentry{记录位置}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{记录位置与参考直线的比较}\label{fig:curve}
+\end{figure}

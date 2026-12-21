@@ -1,0 +1,39 @@
+% !TeX program = xelatex
+% 从项目根目录运行 latexmk -xelatex showcase.tex。完整示例见 showcase/。
+% 只需修改下面两行选项即可测试两种版式和两种编号。
+\documentclass[mode=word,cover=true,fonts=strict,vectorlogo=true,
+               numbering=chapter,bibyear=2025]{uststhesis}
+\thesissetup{
+  title={毕业论文排版与常用命令示例},
+  english={A Practical Guide to Typesetting an Undergraduate Thesis},
+  type=thesis, studentid={00000000000}, grade={}, college={学院名称},
+  major={专业名称}, cohort={2023级}, author={学生姓名},
+  advisor={指导教师姓名}, coadvisor={}, year={二〇二七}
+}
+\addbibresource{showcase/sources.bib}
+% 展示稿专用的代码框、绘图和算法设置。复制示例前请查阅此文件。
+\input{showcase/preamble}
+\begin{document}
+\makecover
+\frontmatter
+\input{showcase/chapters/abstract}
+\tableofcontents
+\mainmatter
+\input{showcase/chapters/setup}
+\input{showcase/chapters/structure}
+\input{showcase/chapters/math}
+\input{showcase/chapters/figures}
+\input{showcase/chapters/plots}
+\input{showcase/chapters/tables}
+\input{showcase/chapters/flowchart}
+\input{showcase/chapters/roadmap}
+\input{showcase/chapters/algorithm}
+\input{showcase/chapters/citations}
+\input{showcase/chapters/conclusion}
+\input{showcase/chapters/thanks}
+\printreferences
+\appendix
+\input{showcase/chapters/translation}
+\input{showcase/chapters/original}
+\input{showcase/chapters/index}
+\end{document}

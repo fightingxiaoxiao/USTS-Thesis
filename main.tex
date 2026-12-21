@@ -1,0 +1,34 @@
+% 本文件是学生稿编译入口。替换下方信息，再分章写作。
+% mode = word / spec，cover = true / false，fonts = strict / preview
+% numbering = chapter / global，bibyear = 2025 / 2015 / 1987
+% wordmark = mac / original / shuti（校名字体，详见 README）
+% vectorlogo=true 使用学校矢量手写校名，忽略 wordmark。关闭封面时两项均不生效。
+\documentclass[mode=word,cover=true,vectorlogo=true,fonts=strict,numbering=chapter,bibyear=2025,wordmark=mac]{uststhesis}
+% 题目默认自动换行。仅在封面指定断行时，可在 title 的两段文字之间插入 \\。
+\thesissetup{
+  title={施工进度偏差的识别与工期调整},
+  english={Identifying Schedule Variance and Adjusting Construction Duration},
+  type=design, % design 毕业设计，thesis 毕业论文。同步控制封面、页眉及示例中的称谓。
+  studentid={00000000000}, grade={},
+  college={土木工程学院}, major={工程管理}, cohort={2023级},
+  author={示例学生}, advisor={指导教师姓名}, coadvisor={}, year={二〇二七}
+}
+\addbibresource{references.bib}
+
+\begin{document}
+\makecover
+\frontmatter
+\input{chapters/abstract}
+\tableofcontents
+\mainmatter
+\input{chapters/introduction}
+\input{chapters/methods}
+\input{chapters/results}
+\input{chapters/conclusion}
+\input{chapters/thanks}
+\printreferences
+\appendix
+\input{chapters/translation}
+\input{chapters/original}
+\input{chapters/appendix}
+\end{document}

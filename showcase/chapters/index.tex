@@ -1,0 +1,78 @@
+% !TeX root = ../../showcase.tex
+\chapter{常用命令与文件索引}\label{app:index}
+表\ref{tab:commands}按写作顺序排列。点击页码跳到示例。除入口文件外，路径均相对于 \texttt{showcase/} 目录。跨页时，\cmd{Ucontinued} 会在右上角重印表号，并重复列名。
+\begingroup\renewcommand{\arraystretch}{0.96}
+\newcommand{\IndexHead}{\toprule
+  操作 & 命令或环境 & 文件位置 & 示例页 \\
+  \midrule}
+\begin{longtable}{@{}p{7.3em}p{10.6em}p{14.7em}r@{}}
+  \caption{常用命令和示例文件}\label{tab:commands}\\
+  \IndexHead\endfirsthead
+  \Ucontinued{4}{\IndexHead}\endhead
+  \bottomrule\endfoot
+  选择文档类 & \cmd{documentclass} & 根目录 \texttt{hello.tex} & \pageref{sec:hello} \\
+  编译示例 & \texttt{latexmk -xelatex} & 根目录 \texttt{demo.tex} & \pageref{sec:demo} \\
+  输出封面 & \cmd{makecover} & 根目录 \texttt{showcase.tex} & \pageref{ch:structure} \\
+  设置前置页 & \cmd{frontmatter} & 根目录 \texttt{showcase.tex} & \pageref{ch:structure} \\
+  中文摘要 & \cmd{CNabstract} & \texttt{chapters/abstract.tex} & \pageref{ch:structure} \\
+  英文摘要 & \cmd{ENabstract} & \texttt{chapters/abstract.tex} & \pageref{ch:structure} \\
+  自动目录 & \cmd{tableofcontents} & 根目录 \texttt{showcase.tex} & \pageref{ch:structure} \\
+  开启正文 & \cmd{mainmatter} & 根目录 \texttt{showcase.tex} & \pageref{ch:structure} \\
+  最小示例 & \texttt{Hello, World!} & 根目录 \texttt{hello.tex} & \pageref{sec:hello} \\
+  载入章节 & \cmd{input} & 根目录 \texttt{showcase.tex} & \pageref{end:conclusion} \\
+  插入章标题 & \cmd{chapter} & 根目录 \texttt{demo.tex} & \pageref{sec:demo} \\
+  插入节标题 & \cmd{section} & \texttt{chapters/structure.tex} & \pageref{ch:structure} \\
+  插入小节标题 & \cmd{subsection} & \texttt{snippets/headings.tex} & \pageref{sec:time} \\
+  定义标签 & \cmd{label} & \texttt{snippets/headings.tex} & \pageref{sec:time} \\
+  引用编号 & \cmd{ref} & \texttt{snippets/headings.tex} & \pageref{sec:time} \\
+  引用页码 & \cmd{pageref} & \texttt{snippets/headings.tex} & \pageref{sec:time} \\
+  添加脚注 & \cmd{footnote} & \texttt{snippets/footnote.tex} & \pageref{ch:structure} \\
+  独立公式 & \texttt{equation} & \texttt{snippets/residual.tex} & \pageref{eq:delta} \\
+  公式引用 & \cmd{eqref} & \texttt{snippets/residual.tex} & \pageref{eq:delta} \\
+  同号多行公式 & \texttt{aligned} & \texttt{snippets/metrics.tex} & \pageref{eq:metrics} \\
+  逐行编号 & \texttt{align} & \texttt{snippets/align.tex} & \pageref{eq:ref} \\
+  分段表达式 & \texttt{cases} & \texttt{snippets/cases.tex} & \pageref{eq:flag} \\
+  矩阵 & \texttt{bmatrix} & \texttt{snippets/matrix.tex} & \pageref{eq:flag} \\
+  粗体向量 & \cmd{boldsymbol} & \texttt{snippets/matrix.tex} & \pageref{eq:flag} \\
+  浮动插图 & \texttt{figure} & \texttt{snippets/insert.tex} & \pageref{fig:axis} \\
+  读取图片 & \cmd{includegraphics} & \texttt{snippets/insert.tex} & \pageref{fig:axis} \\
+  图题与表题 & \cmd{caption} & \texttt{snippets/insert.tex} & \pageref{fig:axis} \\
+  并排子图 & \texttt{subfigure} & \texttt{snippets/panels.tex} & \pageref{fig:pair} \\
+  引用子图 & \cmd{subref} & \texttt{chapters/figures.tex} & \pageref{fig:pair} \\
+  子图绘制 & \texttt{tikzpicture} & \texttt{art/panel.tex} & \pageref{fig:pair} \\
+  坐标轴与单位 & \texttt{axis} & \texttt{snippets/curve.tex} & \pageref{fig:curve} \\
+  绘制曲线 & \cmd{addplot} & \texttt{snippets/curve.tex} & \pageref{fig:curve} \\
+  添加图例 & \cmd{addlegendentry} & \texttt{snippets/curve.tex} & \pageref{fig:curve} \\
+  读取数据 & \texttt{table} & \texttt{art/samples.csv} & \pageref{ch:plots} \\
+  普通表格 & \texttt{table} & \texttt{snippets/table.tex} & \pageref{tab:observations} \\
+  表格列对齐 & \texttt{tabular*} & \texttt{snippets/table.tex} & \pageref{tab:observations} \\
+  三线表 & \cmd{toprule}、\cmd{midrule} & \texttt{snippets/table.tex} & \pageref{tab:observations} \\
+  表格底线 & \cmd{bottomrule} & \texttt{snippets/table.tex} & \pageref{tab:observations} \\
+  插入流程图 & \cmd{input} & \texttt{snippets/flow.tex} & \pageref{fig:flow} \\
+  判断节点 & \cmd{node} & \texttt{art/flow.tex} & \pageref{fig:flow} \\
+  带箭头连线 & \cmd{draw} & \texttt{art/flow.tex} & \pageref{fig:flow} \\
+  技术路线图 & \texttt{tikzpicture} & \texttt{art/route.tex} & \pageref{fig:route} \\
+  分叉与汇合 & \cmd{coordinate} & \texttt{art/route.tex} & \pageref{fig:route} \\
+  定义图形颜色 & \cmd{definecolor} & \texttt{colors.tex} & \pageref{ch:figures} \\
+  算法环境 & \texttt{algorithmic} & \texttt{snippets/algorithm.tex} & \pageref{ch:algorithm} \\
+  条件与循环 & \cmd{If}、\cmd{For} & \texttt{snippets/algorithm.tex} & \pageref{ch:algorithm} \\
+  插入源代码 & \cmd{VerbatimInput} & \texttt{snippets/source.tex} & \pageref{ch:algorithm} \\
+  读取程序文件 & \cmd{inputthesiscode} & \texttt{snippets/codefile.tex} & \pageref{sec:studentcode} \\
+  直接输入程序 & \texttt{thesiscode} & \texttt{snippets/inlinecode.tex} & \pageref{sec:studentcode} \\
+  声明文献库 & \cmd{addbibresource} & 根目录 \texttt{showcase.tex} & \pageref{ch:citations} \\
+  引用文献 & \cmd{cite} & \texttt{snippets/cite.tex} & \pageref{ch:citations} \\
+  图书条目 & \texttt{@book} & \texttt{sources.bib} & \pageref{ch:citations} \\
+  期刊条目 & \texttt{@article} & \texttt{sources.bib} & \pageref{ch:citations} \\
+  网络资料 & \texttt{@online} & \texttt{sources.bib} & \pageref{ch:citations} \\
+  输出参考文献 & \cmd{printreferences} & 根目录 \texttt{showcase.tex} & \pageref{ch:citations} \\
+  输出结论 & \cmd{Uconclusion} & \texttt{chapters/conclusion.tex} & \pageref{end:conclusion} \\
+  输出致谢 & \cmd{Uthanks} & \texttt{chapters/thanks.tex} & \pageref{end:thanks} \\
+  开始附录 & \cmd{appendix} & 根目录 \texttt{showcase.tex} & \pageref{end:conclusion} \\
+  引用附录 & \cmd{appendixref} & \texttt{chapters/conclusion.tex} & \pageref{end:conclusion} \\
+  译文题名 & \cmd{translationtitle} & \texttt{chapters/translation.tex} & \pageref{app:translation} \\
+  英文题名 & \cmd{originaltitle} & \texttt{chapters/original.tex} & \pageref{app:original} \\
+  插入原文 & \cmd{originalpdf} & \texttt{chapters/original.tex} & \pageref{app:original} \\
+  跨页表格 & \texttt{longtable} & \texttt{chapters/index.tex} & \pageref{sec:continued} \\
+  续表与重复列名 & \cmd{Ucontinued} & \texttt{chapters/index.tex} & \pageref{sec:continued} \\
+\end{longtable}
+\endgroup

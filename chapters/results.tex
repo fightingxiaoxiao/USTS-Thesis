@@ -1,0 +1,20 @@
+% !TeX root = ../main.tex
+\chapter{计算结果与方案比较}
+\section{进度偏差}
+表\ref{tab:time}给出了计划和实际两组数据。由式\eqref{eq:finish}可得，原计划工期为 $10+4=14$ 天，实际工期为 $11+4=15$ 天。
+\begin{table}[htbp]
+ \centering
+ \caption{各工序的完工时点（单位为天）}\label{tab:time}
+ \begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+  \toprule 工序 & 计划 & 实际 & 偏差 \\ \midrule
+  基础施工 & 10 & 10 & 0 \\
+  构件预制 & 8 & 11 & 3 \\
+  现场安装 & 14 & 15 & 1 \\ \bottomrule
+ \end{tabular*}
+\end{table}
+\section{方案比较}
+若将预制工序的完工时点从第11天提前到第10天，安装即可按原计划开始。若只将基础施工提前一天，现场仍须等到第11天才能安装。两种方案对项目总工期的作用相差一天。
+\begin{equation}\label{eq:gain}
+ \Delta T = \max(10,11)-\max(10,10)=1 .
+\end{equation}
+其他预制完工时点的计算结果见\appendixref{app:cases}。

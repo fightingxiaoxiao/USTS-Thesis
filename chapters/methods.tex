@@ -1,0 +1,18 @@
+% !TeX root = ../main.tex
+\chapter{工期计算方法}\label{chap:method}
+\section{工序关系}
+图\ref{fig:network}中两条线路在安装前汇合。以项目开工为计时零点，某项作业从第0天开始并持续8天，则它在第8天这一时点完成。
+\begin{figure}[htbp]
+  \centering
+  \input{figures/network}
+  \caption{模拟项目的工序关系}\label{fig:network}
+\end{figure}
+
+\section{工期计算}
+\subsection{安装作业的开工时间}
+以 $t_a$ 和 $t_b$ 分别表示基础与预制工作的完工时点，$d_c$ 表示安装工期。按关键路径法的递推关系\cite{kelley1959}，项目的最早完工时点为
+\begin{equation}\label{eq:finish}
+ T = \max(t_a,t_b)+d_c .
+\end{equation}
+\subsection{可用时差}
+在安装开始前，先完成的作业可以使用两项作业的完工时间差。若 $t_b<t_a$，预制作业有 $t_a-t_b$ 天可用时差。

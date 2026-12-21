@@ -1,0 +1,31 @@
+# 本机保留的比对资料与教学复现稿
+/verification/
+/tools/
+/example.*
+/格式核对清单.md
+/版式比对报告.pdf
+
+# 编译产物
+*.aux
+*.bcf
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex*
+*.toc
+*.xdv
+*.lof
+*.lot
+*.pdf
+!/main.pdf
+!/showcase.pdf
+!/figures/usts-wordmark.pdf
+!/showcase/art/axis.pdf
+*.zip
+!/vendor/biblatex-gb7714-2015.zip
+.DS_Store
+__pycache__/

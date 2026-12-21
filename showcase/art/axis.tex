@@ -1,0 +1,29 @@
+% 可独立编译的矢量插图。进入本目录后运行 xelatex axis.tex。
+\documentclass[tikz,border=4bp]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usetikzlibrary{arrows.meta}
+% 参考位置用蓝色方块，记录位置用红色圆点。
+% 插图与展示稿共用配色及线宽。
+\input{../colors}
+\input{../lines}
+\begin{document}
+\begin{tikzpicture}[guide fine,x=0.945cm,y=1cm,>={Stealth[length=2.5mm]},font=\fontsize{10.5bp}{14bp}\selectfont]
+  \draw[black,guide main,->] (-.35,0)--(12.7,0) node[right]{\textit{x} / cm};
+  \foreach \x in {0,...,12}{
+    \draw[black] (\x,0)--++(0,-.11) node[below=2pt]{\x};
+  }
+  \draw[GuideBlue,densely dashed,guide main] (10,0)--(10,1.2);
+  \fill[GuideBlue] (9.87,-.13) rectangle (10.13,.13);
+  \draw[GuideRed,guide main] (11.1,0)--(11.1,1.2);
+  \fill[GuideRed] (11.1,0) circle (3.3pt);
+  \draw[black,guide fine] (10,1)--(11.1,1);
+  \draw[black,->] (8.9,1)--(10,1);
+  \draw[black,->] (12.2,1)--(11.1,1);
+  \node[black,above] at (10.55,1.2){\textit{e} = 1.1 cm};
+  \node[anchor=west,GuideBlue] at (0,1.32){\textbf{A}\quad 10.0 cm};
+  \node[anchor=west,GuideRed] at (0,.65){\textbf{B}\quad 11.1 cm};
+  \draw[GuideBlue,guide fine] (2.35,1.32)--(6.8,1.32)--(9.85,.07);
+  \draw[GuideRed,guide fine] (2.35,.65)--(6.9,.65)--(10.91,.02);
+\end{tikzpicture}
+\end{document}

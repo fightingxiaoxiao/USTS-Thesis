@@ -1,0 +1,46 @@
+% !TeX root = ../../showcase.tex
+\chapter{第一次用模板生成 PDF}\label{ch:setup}
+\section{下载模板}
+点击\href{https://github.com/fightingxiaoxiao/USTS-Thesis/archive/refs/heads/main.zip}{\textcolor{GuideBlue}{下载模板压缩包}}，将压缩包解压到桌面。如果已经拿到老师发的压缩包，直接解压即可。
+
+也可以打开下面的项目主页，点击 \texttt{Code}，再选 \texttt{Download ZIP}。
+\par\noindent\hspace*{24bp}\href{https://github.com/fightingxiaoxiao/USTS-Thesis}{\textcolor{GuideBlue}{\texttt{github.com/fightingxiaoxiao/USTS-Thesis}}}\par
+
+打开解压后的文件夹，找到 \texttt{demo.tex} 和 \texttt{uststhesis.cls}。前者是示例，后者负责排版。请在这个文件夹里练习，保留全部文件。
+
+\section{编译示例文件}\label{sec:demo}
+把 \texttt{.tex} 文件变成 PDF 的过程叫作编译。第一次使用时，Windows 用户安装完整版 \href{https://www.tug.org/texlive/windows.html}{\textcolor{GuideBlue}{TeX Live}}，macOS 用户安装 \href{https://www.tug.org/mactex/}{\textcolor{GuideBlue}{MacTeX}}。已经安装的同学可以直接开始。
+
+\guideheading{打开终端}
+Windows 用户在放着 \texttt{demo.tex} 的文件夹里，点击窗口上方的地址栏，输入 \texttt{cmd}，按回车。
+
+macOS 用户打开“终端”，输入 \texttt{cd} 和一个空格，把放着 \texttt{demo.tex} 的文件夹拖进终端窗口，按回车。
+
+\guideheading{输入命令}
+输入下面这行命令，按回车。窗口里会滚过很多行文字，等它停下来。
+\terminalcommand{demo}
+打开同一文件夹里新生成的 \texttt{demo.pdf}。看到章标题“我的第一篇论文”，就说明编译成功了。练习文件的页顶会显示“预览稿”。
+
+\guideheading{没有生成 PDF 时}
+如果提示找不到 \texttt{latexmk}，安装完成后重新打开终端。如果提示找不到 \texttt{demo.tex}，请回到存放这个文件的文件夹，按上面的方法重新打开终端。
+
+\clearpage
+\section{写一个最小示例 Hello, World!}\label{sec:hello}
+用文本编辑器（如 VS Code）打开同一文件夹里的 \texttt{hello.tex}。下面五行就是一份完整的文件。
+
+\codefile{最小示例}{hello.tex}
+前两行选用论文模板，跳过封面并开启预览。正文写在 \verb|\begin{document}| 和 \verb|\end{document}| 之间。这个例子里，正文只有第四行。
+
+\guideheading{第一次编译}
+先不修改文件。回到刚才的终端，输入下面的命令，按回车。
+\terminalcommand{hello}
+打开 \texttt{hello.pdf}。正文里应该只有一句话。
+\par\begin{center}Hello, World!\end{center}
+
+\guideheading{改一句话，再编译一次}
+把第四行的 \texttt{Hello, World!} 换成“你好，苏州科技大学！”，保存文件。回到终端，按一次向上方向键调出上一条命令，再按回车。
+
+重新打开 \texttt{hello.pdf}。看到自己写的中文，就完成了第一次修改。以后每次改完文字，都要先保存，再编译，才能在 PDF 里看到新内容。
+
+\guideheading{接下来写什么}
+试着把 \texttt{demo.tex} 中的“我的第一篇论文”改成自己的章名，再运行第 1.2 节的命令。正式写论文时，从学生写作包的 \texttt{main.tex} 开始。需要插图、表格或公式时，按目录查找对应示例即可。

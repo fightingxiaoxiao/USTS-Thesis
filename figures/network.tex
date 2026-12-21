@@ -1,0 +1,14 @@
+% !TeX root = ../main.tex
+% 矢量示例。使用外部图片时可改用 \includegraphics[width=.8\linewidth]{figures/文件名}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  job/.style={draw,minimum width=28mm,minimum height=9mm,inner sep=2pt},
+  every node/.style={font=\Usmall},>=stealth]
+  \node[job] (a) at (0,.8) {基础施工};
+  \node[job] (b) at (0,-.8) {构件预制};
+  \node[job] (c) at (5,0) {现场安装};
+  \node (d) at (8,0) {交付};
+  \draw[->] (a.east) -- ++(.6,0) |- (c.west);
+  \draw (b.east) -- ++(.6,0) -- (2,0);
+  \fill (2,0) circle (1.3pt);
+  \draw[->] (c) -- (d);
+\end{tikzpicture}

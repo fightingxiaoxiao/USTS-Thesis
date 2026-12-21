@@ -1,0 +1,19 @@
+% !TeX root = ../../showcase.tex
+\chapter{单图与并排子图}\label{ch:figures}
+\section{插入外部图片}
+图\ref{fig:axis}展示最后一个采样点的偏差。用 \cmd{includegraphics} 按原尺寸插入矢量图，保留原图线宽\cite{graphicx}。图题放在图下，标签紧随图题。
+\samplepair{insert}
+\section{用矢量图标注距离}
+方块表示参考位置，圆点表示记录位置。复用 TikZ 图时，请在导言区分别载入 \verb|\input{showcase/colors}| 和 \verb|\input{showcase/lines}|。
+\codefile[firstline=16,lastline=23]{位置标记与尺寸线}{showcase/art/axis.tex}
+要改动外部插图，请进入 \texttt{showcase/art} 目录，修改 \texttt{axis.tex} 并运行 \texttt{xelatex axis.tex}。重新编译入口文件后即可看到更新的外部图片。
+\clearpage
+\section{在同一行比较两幅图}
+图\ref{fig:pair}的两幅子图使用相同的横轴刻度，单位为厘米。浅色区域表示通过区间。图\ref{fig:pair}（\subref{fig:review}）中的圆点超出了区间。
+\renderexample{panels}
+\snippet{panels}
+导言区加载 \verb|\usepackage{subcaption}|。复制子图时带上 \texttt{panel.tex}，或把两处 \cmd{input} 换成 \verb|\includegraphics[width=\linewidth]{图片文件}|。
+
+\section{引用其中一幅子图}
+总图用 \cmd{ref} 取得编号，子图用 \cmd{subref} 取得字母。括号放在命令外，子图位置调换后字母随之更新。
+\samplepair{subref}

@@ -1,0 +1,6 @@
+\begin{thesiscode}{计算平均绝对误差}{code:mae}
+# 偏差的单位为厘米
+errors = [0.2, -0.1, 0.2, -0.2, 0.1, 1.1]
+mae = sum(abs(e) for e in errors) / len(errors)
+print(round(mae, 3))
+\end{thesiscode}

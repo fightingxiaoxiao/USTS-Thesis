@@ -1,0 +1,25 @@
+% !TeX root = ../../showcase.tex
+\chapter{算法与程序代码}\label{ch:algorithm}
+\section{用伪代码表示循环}
+对表\ref{tab:observations}的每行重复图\ref{fig:flow}中的判断，依次记下需要复核的行号。下例使用 \texttt{algpseudocode}，在环境后写 \verb|[1]| 即可逐行编号\cite{algorithmicx}。
+\snippet{algorithm}
+{\Usmall\renderexample{algorithm}\par}
+\section{从源文件插入程序}
+\codefile{Python 源文件}{showcase/snippets/check.py}
+用 \texttt{fvextra} 读取代码。编译时不执行程序。单独运行后输出 \verb|[6]|。
+\codefile{插入命令}{showcase/snippets/source.tex}
+
+\clearpage
+\section{在学生论文中引用程序}\label{sec:studentcode}
+把 \texttt{ustscode.sty} 放在论文根目录，在导言区写 \verb|\usepackage{ustscode}|。
+蓝框给出写法，黑色横线间为论文实排。编译时不执行程序。
+
+\subsection{从文件读取}
+按顺序填写题名、标签和文件路径。下例读取上一页的程序。
+\samplepair{codefile}
+代码\ref{code:check}第 2 行筛选超出阈值的记录，程序输出 \verb|[6]|。
+
+\subsection{在正文中直接输入}
+短程序可以写在 \texttt{thesiscode} 环境内。起止命令各占一行，代码按原样输入。
+\samplepair{inlinecode}
+用 \verb|代码\ref{code:mae}| 引用代码\ref{code:mae}。结果与图\ref{fig:route}左侧一致。

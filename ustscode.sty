@@ -1,0 +1,44 @@
+%% 学生论文中的程序清单。配合 uststhesis.cls，按需加载。
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{ustscode}[2026/12/21 v1.0 USTS source code listings]
+\RequirePackage{fvextra}
+\RequirePackage{needspace}
+\newfontfamily\UCodeMono{lmmono10-regular.otf}[Ligatures=NoCommon,FakeBold=0.45]
+\newcounter{ustscode}
+\ifdefstring{\usts@numbering}{global}{%
+  \renewcommand{\theustscode}{\arabic{ustscode}}%
+}{%
+  \counterwithin{ustscode}{chapter}%
+}
+% 超链接使用独立的锚点序号，避免正文、附录和不编号章节重复。
+\newcounter{ustscodeanchor}
+\providecommand{\theHustscode}{}
+\renewcommand{\theHustscode}{\arabic{ustscodeanchor}}
+\providecommand{\ustscodeautorefname}{代码}
+\newcommand{\UCodeBegin}[2]{%
+  \par\Needspace{85bp}\addvspace{12bp}%
+  \stepcounter{ustscodeanchor}\refstepcounter{ustscode}%
+  \ifstrempty{#2}{}{\label{#2}}%
+  {\centering\Usmall\color{black}代码\theustscode\hspace{1em}#1\par}%
+  \nobreak\vskip 5bp\hrule height .72bp\nobreak\vskip 6bp\nobreak
+  \renewcommand{\theFancyVerbLine}{\normalfont\Usize{9}{15}\color{black!65}\arabic{FancyVerbLine}}%
+  % 避免长程序跨页时只留第一行或最后一行。
+  % 白底不需要相邻行底色重叠。关闭重叠可消除行间额外的分页点。
+  \fvset{backgroundcolorboxoverlap=0pt,
+    listparameters={\clubpenalty=10000\widowpenalty=10000\partopsep=0pt
+      \@beginparpenalty=10000\@endparpenalty=10000},
+    formatcom={\XeTeXgenerateactualtext=1\UCodeMono\Usize{10.5}{15}\color{black}},
+    vspace=0pt,baselinestretch=1,xleftmargin=25bp,xrightmargin=5bp,
+    numbers=left,numbersep=10bp,firstnumber=auto,tabsize=4,
+    breaklines=true,breakanywhere=true,breakautoindent=true,breaksymbolleft={}}}
+\newcommand{\UCodeEnd}{%
+  \par\nobreak\vskip 6bp\hrule height .72bp\par\addvspace{12bp}}
+% 可选参数转交给 fvextra。标签留空时仍编号。
+\newcommand{\inputthesiscode}[4][]{%
+  \begingroup\UCodeBegin{#2}{#3}%
+  \VerbatimInput[#1]{#4}%
+  \UCodeEnd\endgroup}
+\newenvironment{thesiscode}[3][]{%
+  \VerbatimEnvironment
+  \UCodeBegin{#2}{#3}\begin{Verbatim}[#1]}{%
+  \end{Verbatim}\UCodeEnd}

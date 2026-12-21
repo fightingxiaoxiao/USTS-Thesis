@@ -1,0 +1,10 @@
+% 本文件在两个子图中重复使用。外部变量 \offset 是以厘米为单位的偏差。
+\begin{tikzpicture}[guide fine,x=2cm,y=1cm,>=Stealth]
+  \fill[GuideBand] (-.5,0) rectangle (.5,.8);
+  \draw[black,guide main,->] (-1.48,0)--(1.54,0);
+  \foreach \t in {-1,0,1} \draw (\t,0)--++(0,-.08) node[below]{\t};
+  \draw[GuideBlue,dashed] (0,0)--(0,1.1);
+  \draw[GuideRed,guide bold] (0,.49)--(\offset,.49);
+  \fill[GuideRed] (\offset,.49) circle (2.6pt);
+  \node[above,GuideRed] at (\offset,.61){$\offset$};
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+% !TeX root = ../../showcase.tex
+\chapter{外文原文}\label{app:original}
+\IfFileExists{showcase/art/original.pdf}{%
+  \originalpdf{showcase/art/original.pdf}%
+}{%
+\originaltitle{How to Read a Data Plot}
+Read the axes before you follow the curve. The labels tell you which quantities the plot shows. The units tell you how much change the distance between two adjacent tick marks represents.
+
+Next, distinguish observations from reference values. A dot usually represents one observation. Connecting the dots can help the reader follow a change, but a line segment does not imply that someone took another measurement between the two recorded times.
+
+Finally, pick one point and check it against the original data table. If the position on the plot does not agree with the value in the table, check the units, the scale and the selected data column before interpreting the discrepancy.
+
+\guideheading{外文原文的两种排法}
+上面的英文由 \cmd{originaltitle} 和普通段落排出。若已有完整原件，将它保存为 \texttt{showcase/art/original.pdf} 后重新编译，模板会逐页插入原件。移走该文件可恢复本页示例。
+\codefile{插入多页原件}{showcase/snippets/pdf.tex}
+}

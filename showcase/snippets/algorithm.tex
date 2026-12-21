@@ -1,0 +1,11 @@
+\begin{algorithmic}[1]
+  \Require 偏差序列 $e_1,\ldots,e_n$，阈值 $\delta$
+  \Ensure 需要复核的序号集合 $S$
+  \State $S \gets \varnothing$
+  \For{$i=1,\ldots,n$}
+    \If{$|e_i|>\delta$}
+      \State $S \gets S \cup \{i\}$
+    \EndIf
+  \EndFor
+  \State \Return $S$
+\end{algorithmic}

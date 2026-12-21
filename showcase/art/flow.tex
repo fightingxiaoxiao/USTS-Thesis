@@ -1,0 +1,22 @@
+% 用同一套样式画节点。标签修改后，箭头仍连接图形边缘。
+\begin{tikzpicture}[
+  black,guide fine,>=Stealth, node distance=6mm, every node/.style={font=\Usmall},
+  state/.style={draw=black,rounded corners=10pt,
+    minimum width=28mm,minimum height=7mm},
+  task/.style={draw=black,minimum width=31mm,minimum height=8mm},
+  test/.style={diamond,aspect=3,draw=black,guide main,inner sep=1pt,
+    minimum height=14mm,minimum width=46mm},
+  link/.style={->,guide main,black}]
+  \node[state] (start) {读取一条记录};
+  \node[task,below=of start] (calc) {计算 $e_i=x_i-vt_i$};
+  \node[test,below=of calc] (check) {$|e_i|>\delta$？};
+  \node[task,left=10mm of check] (review) {标记需复核};
+  \node[task,right=10mm of check] (pass) {标记通过};
+  \node[state,below=10mm of check] (end) {保存记录和标记};
+  \draw[link] (start) -- (calc);
+  \draw[link] (calc) -- (check);
+  \draw[link] (check) -- node[above]{是} (review);
+  \draw[link] (check) -- node[above]{否} (pass);
+  \draw[link] (review) |- (end);
+  \draw[link] (pass) |- (end);
+\end{tikzpicture}
