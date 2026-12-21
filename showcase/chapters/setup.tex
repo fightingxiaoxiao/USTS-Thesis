@@ -1,7 +1,7 @@
 % !TeX root = ../../showcase.tex
 \chapter{LaTeX 排版基础}\label{ch:setup}
 \section{LaTeX 简介}\label{sec:intro}
-LaTeX 是一种文档排版系统。图\ref{fig:editing}用同一段文字演示两种写作方式。Word 可以直接在页面上编辑，所见即所得。使用 LaTeX 时，先在 \texttt{.tex} 文件中写下正文和排版命令，再由程序生成 PDF。这个过程叫作编译。
+LaTeX 是一种文档排版系统。用 Word 写论文时，在页面上选中文字、设置格式，就能立即看到效果，这就是“所见即所得”。用 LaTeX 时，先在 \texttt{.tex} 文件中写正文和排版命令，再由程序生成 PDF。这个过程叫作编译。
 
 \begin{figure}[htbp]
   \centering
@@ -15,48 +15,74 @@ LaTeX 是一种文档排版系统。图\ref{fig:editing}用同一段文字演示
     \includegraphics[page=2,width=\linewidth]{showcase/art/editing.pdf}
     \caption{LaTeX}\label{fig:editing-latex}
   \end{subfigure}
-  \caption{两种文档编辑方式}\label{fig:editing}
+  \caption{章标题的排版过程}\label{fig:editing}
 \end{figure}
 
-\guideheading{在 Word 中直接排版}
-如图\ref{fig:editing}（\subref{fig:editing-word}）所示，输入章标题和正文，选中第一行，在“开始”选项卡的“样式”组中单击“标题 1”。章标题随即放大、加粗并居中，第二行仍是正文。
+\guideheading{设置章标题}
+图\ref{fig:editing}（\subref{fig:editing-word}）中，前两行起初都采用“正文”样式。选中第一行，在 Word 的“开始”选项卡中单击“标题 1”，第一行就变成了居中的章标题。
 
-图中的“标题 1”已设为黑体、小三、加粗、居中。要统一调整各章标题，右键单击“标题 1”，选择“修改”，在“格式”菜单中设置“字体”和“段落”。同样可以修改“正文”样式的首行缩进和行距。
+样式可以保存一组排版设置。图中的“标题 1”采用黑体、小三、加粗、居中。右键单击“标题 1”并选择“修改”，就能统一调整使用该样式的所有章标题。
 
-\guideheading{在 LaTeX 中标明章标题}
-图\ref{fig:editing}（\subref{fig:editing-latex}）中，第 4 行的 \cmd{chapter} 标明章标题。第 5 行直接写正文。编译时，模板会添加章号，并分别设置标题和正文的格式。
+图\ref{fig:editing}（\subref{fig:editing-latex}）中，第 4 行的 \cmd{chapter} 告诉 LaTeX 这是章标题。花括号里只写章名，下一行直接写正文。编译时，模板自动添加章号、设置格式。
 
 \clearpage
-\guideheading{常用操作对照}
-两种工具都能自动生成目录、编排图号。具体操作见表\ref{tab:editors}。
+\guideheading{插入图片}
+图\ref{fig:picture}展示了同一张图片的两种插入方法。两边的成稿中，图片都宽 8 厘米，在页面上水平居中，下方是图号和图名。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{.48\linewidth}
+    \centering
+    \includegraphics[page=3,width=\linewidth]{showcase/art/editing.pdf}
+    \caption{Word}\label{fig:picture-word}
+  \end{subfigure}\hfill
+  \begin{subfigure}{.48\linewidth}
+    \centering
+    \includegraphics[page=4,width=\linewidth]{showcase/art/editing.pdf}
+    \caption{LaTeX}\label{fig:picture-latex}
+  \end{subfigure}
+  \caption{插入图片并设置格式}\label{fig:picture}
+\end{figure}
+
+\guideheading{在 Word 中设置图片格式}
+单击“插入”中的“图片”，从“此设备”选择 \texttt{showcase/art} 文件夹中的 \texttt{lake.png}。在“图片格式”中锁定纵横比，把宽度设为 8 厘米。
+
+将图片设为“嵌入型”，在“开始”选项卡中将图片所在的段落居中。右键单击图片，选择“插入题注”，在图号后输入“湖畔日出”。
+
+\guideheading{在 LaTeX 中指定图片文件和宽度}
+图\ref{fig:picture}（\subref{fig:picture-latex}）展示了 \texttt{photo.tex} 中的插图代码。第 7 行用 \cmd{centering} 让图片居中。第 8、9 行用 \cmd{includegraphics} 读入图片，方括号里的 \texttt{width=8cm} 指定宽度，花括号里是文件路径。第 10 行用 \cmd{caption} 写图名，图号由模板生成。
+
+学完第\ref{sec:demo}节后，把 \texttt{8cm} 改成 \texttt{6cm}，再编译 \texttt{photo.tex}。观察图片缩小后是否仍然居中。
+
+\clearpage
+\guideheading{更新目录和图号}
+修改章名后，目录也要更新。调整图片顺序后，正文中引用的图号也要随之改变。两种工具的操作见表\ref{tab:editors}。
+
 \begin{table}[htbp]
   \centering
-  \caption{论文写作中的常见操作}\label{tab:editors}
+  \caption{修改论文时的常用操作}\label{tab:editors}
   \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
     \toprule
     写作任务 & Word & LaTeX（本模板） \\
     \midrule
-    设置章标题 & 选择“标题 1”样式 & 输入 \texttt{\textbackslash{}chapter\{章名\}} \\
-    插入图片 & 插入图片，再添加题注 & 写入图片路径，再填写图题 \\
-    引用插图 & 用“交叉引用”插入图号 & 给图设置标签，按标签引用 \\
-    修改章名 & 改标题后，更新整个目录 & 改章名后，重新编译主文件 \\
-    查看版式 & 在页面上直接查看 & 打开编译生成的 PDF \\
+    修改章名 & 修改标题，更新整个目录 & 修改 \cmd{chapter} 中的章名 \\
+    调整插图顺序 & 移动图片及题注，更新域 & 移动整个 \texttt{figure} 环境 \\
+    引用图号 & 用“交叉引用”插入图号 & 用 \cmd{ref} 引用图片的标签 \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\guideheading{修改章名后如何更新目录}
-假设要把第一章改为“绪论”。在 Word 中，改完标题后，选中自动目录并选择“更新整个目录”。如果只更新页码，目录里仍会显示旧章名。
+在 \texttt{photo.tex} 中，修改第 9 行的文件路径即可换图，原有的宽度和居中设置仍然生效。如果在湖景图前面插入新图，湖景图的编号就会改变。手动输入的图号不会随之更新，所以正文中要用交叉引用。
 
-在本模板中，修改花括号里的章名，保存后重新编译 \texttt{main.tex}，正文标题和目录就会一起更新。入门练习 \texttt{demo.tex} 只有一页，只展示章标题和正文。
+在 Word 中，右键单击交叉引用，选择“更新域”。在 LaTeX 中，第 11 行用 \cmd{label} 为湖景图设置了标签 \texttt{fig:lake}。在正文中写“见图”并紧跟 \verb|\ref{fig:lake}|，重新编译后就能看到新的图号。
 
 \section{下载模板}
 点击\guidelink{https://codeload.github.com/fightingxiaoxiao/USTS-Thesis/zip/refs/heads/main}{直接下载 ZIP}，也可在\guidelink{https://github.com/fightingxiaoxiao/USTS-Thesis}{项目主页}点击 \texttt{Code}，选择 \texttt{Download ZIP}。如果校园网打不开下载链接，可换用手机热点，或用老师发的压缩包。
 
 解压后，找到同时放有 \texttt{demo.tex} 和 \texttt{install} 文件夹的目录，保留全部文件。
 
-\guideheading{先认识三个文件}
-\texttt{demo.tex} 是第一份练习，打开它可以看到图\ref{fig:editing}中的六行代码。\texttt{hello.tex} 用来练习修改正文。正式写论文时，打开学生写作包中的 \texttt{main.tex}，填写封面信息，再分章写作。
+\guideheading{从哪个文件开始？}
+\texttt{demo.tex} 是第一份练习，打开它可以看到图\ref{fig:editing}中的六行代码。接着用 \texttt{hello.tex} 练习修改正文，用 \texttt{photo.tex} 练习插图。正式写论文时，打开学生写作包中的 \texttt{main.tex}，填写封面信息，再分章写作。
 
 \clearpage
 \section{配置 LaTeX 环境}\label{sec:environment}

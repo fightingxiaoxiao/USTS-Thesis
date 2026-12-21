@@ -4,17 +4,11 @@
 
 ### 1.1 LaTeX 简介
 
-LaTeX 是一种文档排版系统。在 Word 里，可以直接在页面上修改文字、查看版式。用 LaTeX 时，在 `.tex` 文件里写正文，用命令标明标题、公式等内容，再编译生成 PDF。
+Word 可以在页面上直接编辑，所见即所得。LaTeX 是一种文档排版系统。先在 `.tex` 文件里写正文和排版命令，再编译生成 PDF。展示稿第 6、7 页分别演示章标题和插图的排版过程。
 
-在 Word 中输入章标题和正文，选中第一行，再在“开始”选项卡中单击“标题 1”，即可在原页看到排版效果。展示稿第 6 页的图 1.1 演示了这一操作。示例已将“标题 1”设为黑体、小三、加粗、居中。右键单击样式并选择“修改”，即可通过“格式”菜单设置字体和段落。图中的 PDF 只显示正文区域，实际练习页保留页眉和预览标记。
-
-| 写作任务 | Word | LaTeX（本模板） |
-|---|---|---|
-| 设置章标题 | 选择“标题 1”样式 | 输入 `\chapter{章名}` |
-| 插入图片 | 插入图片，再添加题注 | 写入图片路径，再填写图题 |
-| 引用插图 | 用“交叉引用”插入图号 | 给图设置标签，按标签引用 |
-| 修改章名 | 改标题后，更新整个目录 | 改章名后，重新编译主文件 |
-| 查看版式 | 在页面上直接查看 | 打开编译生成的 PDF |
+- **设置章标题**　在 Word 里选中第一行，应用预先设好的“标题 1”样式。在 `demo.tex` 中，第 4 行用 `\chapter{我的第一篇论文}` 标明章标题，模板会在编译时添加章号。图中只展示文稿内容，实际练习页保留页眉和预览标记。
+- **插入图片**　在 Word 中插入 `showcase/art/lake.png`，调整宽度，将图片所在段落居中，再插入题注。`photo.tex` 使用同一张图的矢量版 `showcase/art/lake.pdf`。在项目根目录运行 `latexmk -xelatex photo.tex`。把第 8 行的 `8cm` 改为 `6cm` 后重新编译，观察图片宽度和位置。
+- **更新图号**　在 Word 中用“交叉引用”插入图号，调整图片顺序后更新域。用 LaTeX 时，在 `photo.tex` 末尾的 `\end{document}` 之前写入 `见图\ref{fig:lake}。`，重新编译。第 11 行设置的标签 `fig:lake` 将引用和图片关联起来。
 
 初次练习用 `demo.tex`。它只有一页，展示章标题和正文。学生写作包中的 `main.tex` 包含完整论文结构，改完标题后重新编译即可更新目录。
 
@@ -85,7 +79,7 @@ latexmk -xelatex demo.tex
 
 两个练习都跳过封面，页顶会显示“预览稿”。练习时保留全部文件，无需修改字体设置。
 
-打开根目录的 **showcase.pdf**，第 1 章在 PDF 第 6 至 10 页。独立展示包供练习和查阅。正式写论文时，可从上面的下载链接取得包含 `main.tex` 的完整写作模板。
+打开根目录的 **showcase.pdf**，第 1 章在 PDF 第 6 至 11 页。独立展示包供练习和查阅。正式写论文时，可从上面的下载链接取得包含 `main.tex` 的完整写作模板。
 
 ## 关于展示稿
 
@@ -116,7 +110,7 @@ latexmk -xelatex showcase.tex
 
 | 章节 | 主要文件 | 用途 |
 |---|---|---|
-| 1 | demo.tex、hello.tex | LaTeX 简介、Word 操作对照、安装和编译练习 |
+| 1 | demo.tex、hello.tex、photo.tex | LaTeX 简介、Word 操作对照、安装和编译练习 |
 | 2 | showcase/chapters/structure.tex | 前置页、标题、脚注和交叉引用 |
 | 3 | showcase/snippets/residual.tex、metrics.tex、cases.tex、matrix.tex、align.tex | 独立公式、多行对齐、分段、矩阵、公式引用 |
 | 4 | showcase/snippets/insert.tex、panels.tex、subref.tex | 外部图片、子图、子图引用 |
@@ -138,18 +132,18 @@ latexmk -xelatex showcase.tex
 - 从源文件读取时，复制 `showcase/snippets/codefile.tex`，将路径替换为自己的源文件路径。学生包中的示例文件为 `code/check.py`。
 - 两种写法都可加 `[numbers=none]` 隐藏行号。选取文件中的一段可用 `[firstline=2,lastline=3]`。编译不会执行程序。
 
-### 图 1.1 的界面示意图
+### 图 1.1 和图 1.2 的界面示意图
 
-两幅子图分别取自 `showcase/art/editing.pdf` 的第 1 页（Word）和第 2 页（LaTeX）。子图题和总图题在 `showcase/chapters/setup.tex` 中设置。日常写作无需重建插图。若需调整界面，请进入 `showcase/art/editing`，修改 `editing.tex` 并运行 `xelatex -output-directory=.. editing.tex`。返回项目根目录后重新编译展示稿。
+`showcase/art/editing.pdf` 的前两页演示章标题，后两页演示插图。每组依次是 Word 和 LaTeX。子图题和总图题在 `showcase/chapters/setup.tex` 中设置。日常写作无需重建插图。若需调整界面，请进入 `showcase/art/editing`，修改 `editing.tex` 并运行 `xelatex -output-directory=.. editing.tex`。返回项目根目录后重新编译展示稿。
 
-- Word 和 PDF 窗口分别嵌入 `word-body.pdf` 和 `latex-body.pdf`。两份素材取自 Word 导出稿和 `demo.tex` 的编译稿，只保留章标题和首段。左上图的选区和功能区用 TikZ 绘制，左下图给出选用预设样式后的实际排版效果。不同 Word 版本的控件位置可能略有差异。
-- 源码窗口按六行练习文件绘制。若更换练习内容，请同步更新图中的代码行、选中文字和两份内页。重绘时使用 Arial、微软雅黑、宋体、Times New Roman 和 Menlo 或 Consolas。
+- 图 1.1 的 Word 和 PDF 窗口分别嵌入 `word-body.pdf` 和 `latex-body.pdf`。两份素材取自 Word 导出稿和 `demo.tex` 的编译稿，只保留章标题和首段。左上图的选区和功能区用 TikZ 绘制，左下图给出选用预设样式后的实际排版效果。不同 Word 版本的控件位置可能略有差异。
+- 图 1.2 的 Word 窗口由 `picture.tex` 示意，右侧代码对应独立练习 `photo.tex` 第 6 至 12 行。`photo-body.pdf` 取自该练习编译稿，图号从 1.1 开始。湖景图由 `showcase/art/lake.tex` 绘制，Word 练习使用同源 PNG。若更换练习内容，请同步更新图中的代码行及内页。重绘时使用 Arial、微软雅黑、宋体、Times New Roman 和 Menlo 或 Consolas。
 - 窗口图标分别取自 [Microsoft Office CDN 的 Word 图标](https://res.cdn.office.net/files/fabric-cdn-prod_20230815.002/assets/brand-icons/product/svg/word_48x1.svg) 和 [Adobe 官网的 Acrobat 图标](https://www.adobe.com/federal/assets/svgs/acrobat-pro.svg)。用 CairoSVG 将原图转为矢量 PDF，保留原色和比例。两图只用于标识示意窗口中的应用程序。
 - 工具栏部分图标取自 [Microsoft Codicons](https://github.com/microsoft/vscode-codicons)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。`icons.tex` 以矢量路径保存轮廓，图中调整了尺寸和颜色。
 
 ### 展示稿配色
 
-图 1.1 的控件使用界面原色。教学链接、代码示例和其他图形的配色集中在 `showcase/colors.tex`。学校校名、封面、页眉、正文和表格沿用原模板样式。
+图 1.1 和图 1.2 的控件使用界面原色，湖景图保留插画配色。教学链接、代码示例和其他图形的配色集中在 `showcase/colors.tex`。学校校名、封面、页眉、正文和表格沿用原模板样式。
 
 | 颜色 | LaTeX 名称 | 用途 |
 |---|---|---|

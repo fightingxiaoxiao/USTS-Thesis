@@ -1,4 +1,4 @@
-% 界面控件以矢量方式重绘。纸张内容来自 Word 导出和 demo.tex 编译结果。
+% 界面控件以矢量方式重绘。纸张内容来自 Word 导出和 \samplename.tex 编译结果。
 \documentclass[tikz,border=0.6bp]{standalone}
 \usepackage{xeCJK,graphicx,anyfontsize}
 \usetikzlibrary{arrows.meta,calc}
@@ -21,6 +21,9 @@
 \newcommand\ui[4]{\node[anchor=west] at ({#1},{#2}){\fs{#3}#4};}
 \newcommand\midui[4]{\node at ({#1},{#2}){\fs{#3}#4};}
 \input{icons}
+\input{picture}
+\newif\ifpictureexample
+\def\samplename{demo}
 \newcommand\ico[5]{%
   \begin{scope}[shift={({#1},{#2})},scale=#3]
   \edef\iconpath{\csname cdi#4\endcsname}
@@ -44,8 +47,11 @@
 \node at (7.1,6) {\includegraphics[width=10bp]{word-icon.pdf}};
 \ico{18}{6}{7}{EB4B}{WBlue}\ico{29}{6}{6.7}{EA9B}{Ink}
 \ico{40}{6}{6.3}{EA9C}{Ink}
-\midui{\ww/2}{6}{6.4}{\textbf{demo.docx}\enspace – \enspace Word}
+\midui{\ww/2}{6}{6.4}{\textbf{\samplename.docx}\enspace – \enspace Word}
 \windowbuttons{\ww}{Ink}
+\ifpictureexample
+  \picribbon{#5}
+\else
 \fill[white] (0,12) rectangle (\ww,51.5);
 \foreach \i/\t in {0/文件,1/开始,2/插入,3/设计,4/布局,5/引用,6/邮件,7/审阅,8/视图}{
 \midui{11+20*\i}{17.5}{5.45}{\ifnum\i=1\bfseries\color{WBlue}\fi\t}}
@@ -107,10 +113,8 @@
   \node[anchor=north] at (100,55.7) {\includegraphics[width=186bp]{word-body.pdf}};
   \draw[black,line width=.72bp] (136.6,62.4)--(136.6,70.5);
   % 指针落在刚选用的样式上，不遮住样式名称。
-  \begin{scope}[shift={(180,34)}]
-    \draw[draw=black,fill=white,line join=round,line width=.55bp]
-      (0,0)--(0,9)--(2.2,6.8)--(4,10.6)--(5.9,9.7)--(4.1,6)--(7.4,6)--cycle;
-  \end{scope}
+  \piccursor{180}{34}
+\fi
 \fi
 \fill[Line] (\ww-5,57) rectangle (\ww-2.5,74);
 \fill[Panel] (0,\hh-10) rectangle (\ww,\hh);
@@ -129,7 +133,7 @@
 \def\ww{#3}\def\hh{#4}
 \fill[Soft] (0,0) rectangle (\ww,\hh);
 \fill[Panel] (0,0) rectangle (\ww,12);
-\node at (7.2,6) {\includegraphics[width=8.3bp]{acrobat-icon.pdf}};\ui{14}{6}{6.4}{\textbf{demo.pdf}}
+\node at (7.2,6) {\includegraphics[width=8.3bp]{acrobat-icon.pdf}};\ui{14}{6}{6.4}{\textbf{\samplename.pdf}}
 \windowbuttons{\ww}{Ink}
 \fill[white] (0,12) rectangle (\ww,26);
 \draw[Line!75,line width=.55bp] (0,12)--(\ww,12) (0,26)--(\ww,26);
@@ -149,7 +153,11 @@
 \fill[white] (8,30) rectangle (\ww-8,\hh);
 \draw[Line!70,line width=.55bp] (8,\hh)--(8,30)--(\ww-8,30)--(\ww-8,\hh);
 % 与左侧同样裁取正文区域，去掉页眉、页码、预览标记及横线。
-\node[anchor=north] at (100,55.4) {\includegraphics[width=186bp]{latex-body.pdf}};
+\ifpictureexample
+  \node[anchor=north] at (100,51.7) {\includegraphics[width=186bp]{photo-body.pdf}};
+\else
+  \node[anchor=north] at (100,55.4) {\includegraphics[width=186bp]{latex-body.pdf}};
+\fi
 \end{scope}
 \fill[Line] (\ww-4.8,32) rectangle (\ww-2.3,47);
 \draw[Line,line width=.55bp] (0,0) rectangle (\ww,\hh);
@@ -173,7 +181,7 @@
 \fill[Back] (0,0) rectangle (\ww,\hh);
 \fill[Top] (0,0) rectangle (\ww,11);
 \ico{7}{5.5}{7.4}{EB94}{Body}
-\midui{\ww/2}{5.5}{6.1}{\color{Body}\textbf{demo.tex}\enspace – \enspace Visual Studio Code}
+\midui{\ww/2}{5.5}{6.1}{\color{Body}\textbf{\samplename.tex}\enspace – \enspace Visual Studio Code}
 \windowbuttons{\ww}{Body}
 \fill[Side] (0,11) rectangle (15,\hh-9);
 \fill[white] (0,11.5) rectangle (1.1,25);
@@ -184,15 +192,24 @@
 \fill[Back] (15,11) rectangle (76,24);
 \fill[VSBlue] (15,11) rectangle (76,11.8);
 \midui{22.5}{17.8}{6.05}{\romantext\color{VSBlue}\bfseries T\kern-.12em\raisebox{-.2ex}{E}\kern-.08em X}
-\ui{30}{17.8}{6.1}{\color{Body}demo.tex}
+\ui{30}{17.8}{6.1}{\color{Body}\samplename.tex}
 \ico{70}{17.8}{5.5}{EA76}{Body}
 \ico{\ww-33}{17.5}{7.2}{EB2C}{Run}
 \ico{\ww-21}{17.5}{7.2}{EB56}{Body}
 \ico{\ww-8}{17.5}{7.2}{EA7C}{Body}
 \pgfmathsetmacro{\csz}{(\ww-35)/24.9}
 \pgfmathsetmacro{\rs}{(\hh-36)/7}
-\def\ln{5}
+\ifpictureexample\def\ln{3}\else\def\ln{5}\fi
 \fill[Active] (15,{31+(\ln-1.5)*\rs}) rectangle (\ww-3,{31+(\ln-.5)*\rs});
+\ifpictureexample
+  \clineui{1}{6}{\CS{begin}\AS{figure}[htbp]}
+  \clineui{2}{7}{\ \ \CS{centering}}
+  \clineui{3}{8}{\ \ \CS{includegraphics}[width=8cm]}
+  \clineui{4}{9}{\ \ \ \ \AS{showcase/art/lake.pdf}}
+  \clineui{5}{10}{\ \ \CS{caption}\{湖畔日出\}}
+  \clineui{6}{11}{\ \ \CS{label}\AS{fig:lake}}
+  \clineui{7}{12}{\CS{end}\AS{figure}}
+\else
 \clineui{1}{1}{\CS{documentclass}[cover=false,fonts=preview]}
 \clineui{2}{}{\AS{uststhesis}}
 \clineui{\ln-2}{2}{\CS{thesissetup}\{type=thesis\}}
@@ -200,14 +217,15 @@
 \clineui{\ln}{4}{\CS{chapter}\{我的第一篇论文\}}
 \clineui{\ln+1}{5}{这是我用模板生成的第一页。}
 \clineui{\ln+2}{6}{\CS{end}\AS{document}}
+\fi
 \fill[Dim!32!Back] (\ww-3,25) rectangle (\ww,45);
 \fill[VSBlue] (0,\hh-9) rectangle (\ww,\hh);
 \ico{6.5}{\hh-4.5}{5.6}{EA68}{white}
 \ui{11}{\hh-4.5}{5}{\color{white}main}
-\ui{\ww-111}{\hh-4.5}{5}{\color{white}行 4，列 1\quad 空格: 2\quad UTF-8\quad LF\quad LaTeX}
+\ui{\ww-111}{\hh-4.5}{5}{\color{white}行 \ifpictureexample 8\else 4\fi，列 1\quad 空格: 2\quad UTF-8\quad LF\quad LaTeX}
 \draw[Line,line width=.55bp] (0,0) rectangle (\ww,\hh);
 \end{scope}}
-% 两页分别供图 1.1 的两个子图调用。两幅图的外框均为 200 × 237 磅。
+% 每两页依次为同一练习的 Word 和 LaTeX 子图。外框统一为 200 × 237 磅。
 \tikzset{editing window/.style={x=1bp,y=-1bp,every node/.style={inner sep=0pt,outer sep=0pt},text=Ink}}
 % 两个动作共用一条几何规则，文字以箭头起点和尖端的中点为锚。
 \newcommand\actionarrow[1]{%
@@ -217,6 +235,18 @@
 \begin{tikzpicture}[editing window]
   \wordwin{0}{0}{200}{105}{0}
   \actionarrow{单击“标题 1”}
+  \wordwin{0}{137}{200}{100}{1}
+\end{tikzpicture}
+\begin{tikzpicture}[editing window]
+  \codewin{0}{0}{200}{105}
+  \actionarrow{编译}
+  \pdfwin{0}{137}{200}{100}
+\end{tikzpicture}
+\pictureexampletrue
+\def\samplename{photo}
+\begin{tikzpicture}[editing window]
+  \wordwin{0}{0}{200}{105}{0}
+  \actionarrow{调整大小并居中}
   \wordwin{0}{137}{200}{100}{1}
 \end{tikzpicture}
 \begin{tikzpicture}[editing window]
