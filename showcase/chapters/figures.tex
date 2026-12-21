@@ -1,11 +1,11 @@
 % !TeX root = ../../showcase.tex
-\chapter{单图与并排子图}\label{ch:figures}
+\chapter{插图排版}\label{ch:figures}
 \section{插入外部图片}
 图\ref{fig:axis}展示最后一个采样点的偏差。用 \cmd{includegraphics} 按原尺寸插入矢量图，保留原图线宽\cite{graphicx}。图题放在图下，标签紧随图题。
 \samplepair{insert}
 \section{用矢量图标注距离}
 方块表示参考位置，圆点表示记录位置。复用 TikZ 图时，请在导言区分别载入 \verb|\input{showcase/colors}| 和 \verb|\input{showcase/lines}|。
-\codefile[firstline=16,lastline=23]{位置标记与尺寸线}{showcase/art/axis.tex}
+\codefile[firstline=16,lastline=23]{标注距离}{showcase/art/axis.tex}
 要改动外部插图，请进入 \texttt{showcase/art} 目录，修改 \texttt{axis.tex} 并运行 \texttt{xelatex axis.tex}。重新编译入口文件后即可看到更新的外部图片。
 \clearpage
 \section{在同一行比较两幅图}

@@ -1,6 +1,6 @@
 % !TeX root = ../../showcase.tex
-\chapter{文献引用与著录}\label{ch:citations}
-\section{单篇、多篇与重复引用}
+\chapter{参考文献管理}\label{ch:citations}
+\section{在正文中引用文献}
 把文献保存在独立的 \texttt{.bib} 文件中，每条记录分配一个唯一的引用键。引用多篇时，键名之间用英文逗号分隔。下例把同一本书引用了两次。
 \samplepair{cite}
 \section{从文献库读取书目信息}
@@ -8,5 +8,5 @@
 文中引用键 \texttt{liu2013} 对应上面的记录。期刊论文通常另填刊名、卷、页码和 DOI，在线资料填写网址和访问日期。可在文末对照三类条目的实际排法。
 \section{生成文末列表}
 本模板用 BibLaTeX 与 Biber 管理文献，默认使用 GB/T 7714—2025 样式\cite{biblatex,biblatex-gb7714-2015}。在导言区声明文献库，在致谢后输出列表。
-\codefile{文献库与列表}{showcase/snippets/bibliography.tex}
+\codefile{生成文献列表}{showcase/snippets/bibliography.tex}
 引用出现问号时，请先检查键名和文件路径，再重新编译。少于 10 条文献时模板会警告，具体篇数按学院要求核对。

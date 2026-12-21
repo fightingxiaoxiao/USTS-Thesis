@@ -2,15 +2,29 @@
 
 本模板供教学和写作使用，由学校 Word 样式整理而成。学校未审定本 LaTeX 实现。正式提交前请核对学院当届要求，尤其是文献著录、篇数、外文翻译与装订顺序。
 
-## LaTeX 环境配置与文档编译
+## LaTeX 排版基础
 
-### 1. 下载模板
+### 1.1 LaTeX 简介
+
+LaTeX 是一种文档排版系统。在 Word 里，可以直接在页面上修改文字、查看版式。用 LaTeX 时，在 `.tex` 文件里写正文，用命令标明标题、公式等内容，再编译生成 PDF。
+
+| 写作任务 | Word | LaTeX（本模板） |
+|---|---|---|
+| 设置章标题 | 选择“标题 1”样式 | 输入 `\chapter{章名}` |
+| 插入图片 | 插入图片，再添加题注 | 写入图片路径，再填写图题 |
+| 引用插图 | 用“交叉引用”插入图号 | 给图设置标签，按标签引用 |
+| 修改章名 | 改标题后，更新整个目录 | 改章名后，重新编译主文件 |
+| 查看版式 | 在页面上直接查看 | 打开编译生成的 PDF |
+
+初次练习用 `demo.tex`。它只有一页，展示章标题和正文。正式写作从 `main.tex` 开始，修改标题后重新编译即可更新目录。
+
+### 1.2 下载模板
 
 [项目主页](https://github.com/fightingxiaoxiao/USTS-Thesis)　|　[GitHub 直连下载](https://codeload.github.com/fightingxiaoxiao/USTS-Thesis/zip/refs/heads/main)
 
 打开项目主页，点击 `Code`，选择 `Download ZIP`。如果主页打不开，试试第二个链接，它直接访问 GitHub 的文件下载服务。如果下载域名也打不开，可换用手机热点，或用老师发的压缩包。解压整个文件夹，找到同时放有 `demo.tex` 和 `install` 文件夹的目录，保留其他文件。
 
-### 2. 配置 LaTeX 环境
+### 1.3 配置 LaTeX 环境
 
 首次安装时，只选自己系统对应的一种方法。已经装过 LaTeX 的同学直接检查版本。
 
@@ -53,7 +67,7 @@ biber --version
 
 依次看到 XeTeX、Latexmk 和 Biber 的版本信息，就可以开始编译了。如果找不到命令，先关闭窗口，重新打开后再试。如果仍有一条不能运行，检查是否完整安装，并尝试用 TeX Live Manager（Windows）或 TeX Live Utility（macOS）更新后重试。
 
-### 3. 编译示例文件
+### 1.4 编译示例文件
 
 Windows 用户在放着 `demo.tex` 的文件夹地址栏输入 `cmd`，按回车。macOS 用户在终端输入 `cd` 和一个空格，把这个文件夹拖进终端窗口，再按回车。
 
@@ -65,7 +79,7 @@ latexmk -xelatex demo.tex
 
 **可选的编辑器**　安装 [VS Code](https://code.visualstudio.com/download)，在左侧“扩展”中安装 James Yu 发布的 [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop)。打开包含 `demo.tex` 的整个文件夹，选中 `demo.tex`。从“查看”菜单打开“命令面板”，执行“构建 LaTeX 项目”，完成后再执行“查看 LaTeX PDF 文件”。模板已在 `.vscode/settings.json` 中配置好编译命令。
 
-### 4. 修改 Hello, World!
+### 1.5 写一个最小示例 Hello, World!
 
 运行 `latexmk -xelatex hello.tex`，打开 `hello.pdf`。用文本编辑器把 `hello.tex` 里的 `Hello, World!` 改成“你好，苏州科技大学！”，保存后再运行同一条命令。重新打开 PDF，看看正文是否已经换成中文。
 
@@ -73,7 +87,7 @@ latexmk -xelatex demo.tex
 
 ## 练习之后
 
-- **查找示例**　打开[展示稿](showcase.pdf)。第 1 章在 PDF 第 6 至 8 页。第 2 至 10 章介绍标题与交叉引用、公式、插图、数据曲线、表格、流程图、技术路线图、算法和文献引用。附录 C 提供 64 个示例入口。
+- **查找示例**　打开[展示稿](showcase.pdf)。第 1 章在 PDF 第 6 至 9 页。第 2 至 10 章介绍论文结构、公式、插图、数据曲线、表格、流程图、技术路线图、算法和文献引用。附录 C 提供 64 个示例入口。
 - **开始写论文**　打开 [main.tex](main.tex) 填写封面信息，再修改 `chapters` 文件夹里的章节。正式稿默认严格检查字体。
 - **重新生成展示稿**　在项目根目录执行 `latexmk -xelatex showcase.tex`。详见[展示模板使用说明](showcase/README.md)。
 

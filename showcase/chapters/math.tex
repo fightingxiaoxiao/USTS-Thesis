@@ -1,9 +1,9 @@
 % !TeX root = ../../showcase.tex
-\chapter{公式、符号与编号}\label{ch:math}
-\section{行内公式和独立公式}
+\chapter{数学公式}\label{ch:math}
+\section{公式的两种排法}
 行内公式用一对美元符号包围。独立公式用 \texttt{equation} 环境，引用时使用 \cmd{eqref}，编号的全角括号由文档类添加。多行公式可用 \texttt{aligned} 对齐等号\cite{amsmath}。
 \samplepair{residual}
-\section{多行对齐与上下标}
+\section{多行公式对齐}
 下面把两个指标放在同一个编号内。符号 \verb|&| 指定对齐点，\verb|\\| 结束一行。变量用斜体，函数名和单位用正体。两种指标的选择可参阅文献\cite{hodson2022}。
 \samplepair{metrics}
 \clearpage
@@ -11,7 +11,7 @@
 在 \texttt{equation} 内用 \texttt{cases} 分行列出条件，等号只归入一个分支。
 \codefile[firstline=2,lastline=5]{公式内部写法}{showcase/snippets/cases.tex}
 \renderexample{cases}
-\section{矩阵与向量}
+\section{矩阵运算}
 矩阵中的列用 \verb|&| 分开。下例以三个时刻为行，右上角的正体 T 表示转置。
 \codefile[firstline=2,lastline=4]{公式内部写法}{showcase/snippets/matrix.tex}
 \renderexample{matrix}
