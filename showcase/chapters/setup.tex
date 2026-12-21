@@ -1,13 +1,23 @@
 % !TeX root = ../../showcase.tex
 \chapter{LaTeX 排版基础}\label{ch:setup}
 \section{LaTeX 简介}\label{sec:intro}
-LaTeX 是一种文档排版系统。在 Word 中，你可以直接在页面上编辑文字、查看版式。使用 LaTeX 时，你在 \texttt{.tex} 文件里写正文，用命令标明标题、公式等内容。排版程序按模板生成 PDF，这个过程叫作编译。
+LaTeX 是一种文档排版系统。图\ref{fig:editing}用同一段文字演示两种写作方式。Word 可以直接在页面上编辑，所见即所得。使用 LaTeX 时，先在 \texttt{.tex} 文件中写下正文和排版命令，再由程序生成 PDF。这个过程叫作编译。
 
-\guideheading{章标题的写法}
-在 Word 中，输入“我的第一篇论文”，选中这行文字并应用“标题 1”样式，再另起一段写正文。下面是本模板的示例文件 \texttt{demo.tex} 中对应的两行。
-\codefile[firstline=4,lastline=5]{示例文件节选}{demo.tex}
-第一行的 \cmd{chapter} 表示开始新的一章。花括号里只填章名，模板会自动添加章号，把标题居中排好。第二行是正文，直接输入即可。
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{showcase/art/editing.pdf}
+  \caption{两种文档编辑方式}\label{fig:editing}
+\end{figure}
 
+\guideheading{在 Word 中设置样式}
+在“开始”选项卡的“样式”组中，给标号 1 的章标题应用“标题 1”，给标号 2 的正文段落应用“正文”。
+
+要统一调整章标题，右键单击“标题 1”，选择“修改”。打开“格式”菜单，在“字体”里选黑体、小三、加粗，在“段落”里选居中。修改“正文”样式时，在“段落”里设置两端对齐、首行缩进和行距。
+
+\guideheading{在 LaTeX 中标明章标题}
+源文件第 4 行的 \cmd{chapter} 标明章标题。第 5 行直接写正文。编译时，模板会添加章号，并分别设置标题和正文的格式。
+
+\clearpage
 \guideheading{常用操作对照}
 两种工具都能自动生成目录、编排图号。具体操作见表\ref{tab:editors}。
 \begin{table}[htbp]
@@ -31,17 +41,20 @@ LaTeX 是一种文档排版系统。在 Word 中，你可以直接在页面上�
 
 在本模板中，修改花括号里的章名，保存后重新编译 \texttt{main.tex}，正文标题和目录就会一起更新。入门练习 \texttt{demo.tex} 只有一页，只展示章标题和正文。
 
-\clearpage
 \section{下载模板}
 点击\guidelink{https://codeload.github.com/fightingxiaoxiao/USTS-Thesis/zip/refs/heads/main}{直接下载 ZIP}，也可在\guidelink{https://github.com/fightingxiaoxiao/USTS-Thesis}{项目主页}点击 \texttt{Code}，选择 \texttt{Download ZIP}。如果校园网打不开下载链接，可换用手机热点，或用老师发的压缩包。
 
 解压后，找到同时放有 \texttt{demo.tex} 和 \texttt{install} 文件夹的目录，保留全部文件。
 
+\guideheading{先认识三个文件}
+\texttt{demo.tex} 是第一份练习，打开它可以看到图\ref{fig:editing}中的六行代码。\texttt{hello.tex} 用来练习修改正文。正式写论文时，打开学生写作包中的 \texttt{main.tex}，填写封面信息，再分章写作。
+
+\clearpage
 \section{配置 LaTeX 环境}\label{sec:environment}
-首次使用时，按自己的系统选一种方法安装。已经装过的同学直接检查版本。
+按系统选择一种安装方法。已安装的同学直接检查版本。
 
 \guideheading{用一条命令安装（推荐）}
-模板附带的脚本从\guidelink{https://mirrors.tuna.tsinghua.edu.cn/help/CTAN/}{清华大学 TUNA 镜像站}下载安装包，校验通过后再安装。请保持联网，等安装结束再关闭窗口。
+脚本从\guidelink{https://mirrors.tuna.tsinghua.edu.cn/help/CTAN/}{清华大学 TUNA 镜像站}下载并校验安装包。请保持联网。
 
 \guideheading{Windows 安装 TeX Live}
 打开存放 \texttt{demo.tex} 的文件夹，在地址栏输入 \texttt{cmd}，按回车。把下面这行命令复制到新窗口，按回车。安装程序和宏包都从清华镜像下载。
@@ -54,20 +67,22 @@ Windows 用户可从\guidelink{https://mirrors.tuna.tsinghua.edu.cn/CTAN/systems
 
 macOS 用户可下载 \guidelink{https://mirrors.tuna.tsinghua.edu.cn/CTAN/systems/mac/mactex/MacTeX.pkg}{MacTeX.pkg}，双击安装包，按提示完成安装。
 
-\clearpage
 \guideheading{检查安装结果}
 安装完成后，关闭原来的窗口。Windows 用户按 Win + R，输入 \texttt{cmd}，按回车。macOS 用户重新打开“终端”。逐行输入以下命令，每行按一次回车。
 \terminalcommand{environment}
-如果依次看到 XeTeX、Latexmk 和 Biber 的版本信息，就可以开始编译了。若有命令找不到，请先确认安装已完成，再重开终端检查。
+三条命令都显示版本号即可。找不到命令时，重开终端再试。
 
+\clearpage
 \section{编译示例文件}\label{sec:demo}
+用文本编辑器打开 \texttt{demo.tex}，先看看这六行代码。第 4 行花括号里的文字就是章名。第一次编译时，保留文件原样。
+\codefile{示例文件}{demo.tex}
 \guideheading{进入模板文件夹}
 Windows 用户在放着 \texttt{demo.tex} 的文件夹地址栏输入 \texttt{cmd}，按回车。macOS 用户在终端输入 \texttt{cd} 和一个空格，将这个文件夹拖入终端，按回车。
 
 \guideheading{生成第一份 PDF}
 输入下面这行命令，按回车，等待编译结束。
 \terminalcommand{demo}
-打开同一文件夹里新生成的 \texttt{demo.pdf}。看到章标题“我的第一篇论文”，就说明编译成功了。练习文件的页顶会显示“预览稿”。
+打开同一文件夹里新生成的 \texttt{demo.pdf}。看到“我的第一篇论文”就说明编译成功了。图\ref{fig:editing}只展示正文区域，完整练习页上方还有页眉和“预览稿”标记。
 
 若找不到 \texttt{demo.tex}，请确认当前文件夹里能直接看到它。
 

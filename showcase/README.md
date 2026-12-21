@@ -6,6 +6,8 @@
 
 LaTeX 是一种文档排版系统。在 Word 里，可以直接在页面上修改文字、查看版式。用 LaTeX 时，在 `.tex` 文件里写正文，用命令标明标题、公式等内容，再编译生成 PDF。
 
+在 Word 的“开始”选项卡中，先从“样式”组选择“标题 1”或“正文”。右键单击相应样式并选择“修改”，再用“格式”菜单里的“字体”和“段落”统一调整。展示稿第 6 页的图 1.1 标出了两处示例及其设置。图中的 PDF 只显示正文区域，实际练习页保留页眉和预览标记。
+
 | 写作任务 | Word | LaTeX（本模板） |
 |---|---|---|
 | 设置章标题 | 选择“标题 1”样式 | 输入 `\chapter{章名}` |
@@ -83,7 +85,7 @@ latexmk -xelatex demo.tex
 
 两个练习都跳过封面，页顶会显示“预览稿”。练习时保留全部文件，无需修改字体设置。
 
-打开根目录的 **showcase.pdf**，第 1 章在 PDF 第 6 至 9 页。独立展示包供练习和查阅。正式写论文时，可从上面的下载链接取得包含 `main.tex` 的完整写作模板。
+打开根目录的 **showcase.pdf**，第 1 章在 PDF 第 6 至 10 页。独立展示包供练习和查阅。正式写论文时，可从上面的下载链接取得包含 `main.tex` 的完整写作模板。
 
 ## 关于展示稿
 
@@ -136,9 +138,17 @@ latexmk -xelatex showcase.tex
 - 从源文件读取时，复制 `showcase/snippets/codefile.tex`，将路径替换为自己的源文件路径。学生包中的示例文件为 `code/check.py`。
 - 两种写法都可加 `[numbers=none]` 隐藏行号。选取文件中的一段可用 `[firstline=2,lastline=3]`。编译不会执行程序。
 
+### 图 1.1 的界面示意图
+
+插图已预编译为 `showcase/art/editing.pdf`，日常写作无需重建。若需调整标注，请进入 `showcase/art/editing`，修改 `editing.tex` 并运行 `xelatex -output-directory=.. editing.tex`。返回项目根目录后重新编译展示稿。
+
+- Word 和 PDF 窗口分别嵌入 `word-body.pdf` 和 `latex-body.pdf`。两份素材取自 Word 导出稿和 `demo.tex` 的编译稿，只保留章标题和首段。界面控件和编号用 TikZ 绘制，实际按钮位置可能因版本而异。
+- 源码窗口按六行练习文件绘制。若更换练习内容，请同步更新图中的代码行、两份内页及编号位置。重绘时使用 Arial、微软雅黑、宋体、Times New Roman 和 Menlo 或 Consolas。
+- 工具栏部分图标取自 [Microsoft Codicons](https://github.com/microsoft/vscode-codicons)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。`icons.tex` 以矢量路径保存轮廓，图中调整了尺寸和颜色。
+
 ### 展示稿配色
 
-展示稿的教学链接、代码示例和图形配色集中在 `showcase/colors.tex`。学校校名、封面、页眉、正文和表格沿用原模板样式。
+图 1.1 的控件使用界面原色。教学链接、代码示例和其他图形的配色集中在 `showcase/colors.tex`。学校校名、封面、页眉、正文和表格沿用原模板样式。
 
 | 颜色 | LaTeX 名称 | 用途 |
 |---|---|---|

@@ -1,0 +1,221 @@
+% 界面控件以矢量方式重绘。纸张内容来自 Word 导出和 demo.tex 编译结果。
+\documentclass[tikz,border=0.6bp]{standalone}
+\usepackage{xeCJK,graphicx,anyfontsize}
+\usetikzlibrary{arrows.meta,calc}
+\setmainfont{Arial}
+\setCJKmainfont{Microsoft YaHei}
+\newCJKfontfamily\song{SimSun}
+
+\newfontfamily\romantext{Times New Roman}
+\IfFontExistsTF{Menlo}{\newfontfamily\mono{Menlo}}{\newfontfamily\mono{Consolas}}
+
+\definecolor{WBlue}{HTML}{26519B}
+\definecolor{Ink}{HTML}{20232B}
+\definecolor{Line}{HTML}{A6ABB4}
+\definecolor{Soft}{HTML}{E5E7EB}
+\definecolor{Panel}{HTML}{F5F6F8}
+\input{../../colors}\colorlet{Accent}{GuideBlue}
+\definecolor{VSBlue}{HTML}{007ACC}
+\definecolor{PDFRed}{HTML}{C63725}
+\newcommand\fs[1]{\fontsize{#1bp}{#1bp}\selectfont}
+\newcommand\ui[4]{\node[anchor=west] at ({#1},{#2}){\fs{#3}#4};}
+\newcommand\midui[4]{\node at ({#1},{#2}){\fs{#3}#4};}
+\input{icons}
+\newcommand\ico[5]{%
+  \begin{scope}[shift={({#1},{#2})},scale=#3]
+  \edef\iconpath{\csname cdi#4\endcsname}
+  \edef\drawicon{\noexpand\fill[#5] \iconpath;}\drawicon
+  \end{scope}}
+\newcommand\windowbuttons[2]{\ico{#1-26}{6}{5.4}{EABA}{#2}\ico{#1-16}{6}{5}{EAB9}{#2}\ico{#1-6}{6}{5.4}{EAB8}{#2}}
+% 同一编号标出所选文本及其对应设置。坐标以各窗口左上角为原点。
+\newcommand\tagmark[3]{%
+  \fill[Accent] (#1,#2) circle[radius=4.4bp];
+  \midui{#1}{#2}{6.9}{\color{white}\bfseries #3}}
+\newcommand\dialogmark[1]{%
+  \begin{scope}[shift={(#1,47)}]
+  \draw[Ink!80,line width=.55bp] (1,-1.7)--(-1.7,-1.7)--(-1.7,1)
+    (-.6,-.6)--(1.8,1.8)--(1.8,0) (1.8,1.8)--(0,1.8);
+  \end{scope}}
+\newcommand\setting[3]{%
+  \ui{32}{#1}{8.15}{\color{Accent}#2}
+  \ui{58}{#1}{8.15}{#3}}
+\newcommand\wordwin[4]{%
+\begin{scope}[shift={(#1,#2)}]
+\def\ww{#3}\def\hh{#4}
+\fill[Soft] (0,0) rectangle (\ww,\hh);
+\fill[WBlue] (0,0) rectangle (\ww,12);
+\fill[white] (3,2.6) rectangle (10,9.6);
+\midui{6.5}{6.2}{5.5}{\bfseries\color{WBlue}W}
+\ico{17}{6}{7}{EB4B}{white}\ico{28}{6}{6.7}{EA9B}{white}
+\ico{39}{6}{6.3}{EA9C}{white}
+\midui{\ww/2}{6}{6.1}{\color{white}demo.docx\enspace – \enspace Word}
+\windowbuttons{\ww}{white}
+\fill[white] (0,12) rectangle (\ww,51.5);
+\foreach \i/\t in {0/文件,1/开始,2/插入,3/设计,4/布局,5/引用,6/邮件,7/审阅,8/视图}{
+\midui{11+20*\i}{17.5}{5.45}{\ifnum\i=1\bfseries\color{WBlue}\fi\t}}
+\midui{191}{17.5}{5.45}{帮助}
+\fill[WBlue] (24,21.3) rectangle (38,22.4);
+\draw[Line!55,line width=.55bp] (0,22.5)--(\ww,22.5) (0,51.5)--(\ww,51.5);
+\draw[draw=Line,line width=.55bp] (5,25) rectangle (49,33.3) (50.5,25) rectangle (72.5,33.3);
+\ui{7}{29}{5.2}{黑体}\ui{52.7}{29}{5.1}{小三}
+\ico{45.4}{29}{5}{EAB4}{Ink}\ico{69.2}{29}{5}{EAB4}{Ink}
+\fill[WBlue!13] (5,34.1) rectangle (13,41.8);
+\ico{9}{37.9}{6.8}{EAA3}{Ink}\ico{19}{37.9}{6.7}{EB0D}{Ink}
+\midui{29}{37.7}{5.8}{U}
+\draw[Ink,line width=.55bp](26.9,41)--(31.1,41);\midui{41}{37.7}{5.8}{\souttxt}
+\midui{52}{37.7}{5.3}{x\raisebox{1.8bp}{\fs{3.8}2}}
+\midui{65}{37.2}{5.7}{\bfseries A}
+\fill[PDFRed] (61.5,40) rectangle (68.5,41.2);
+\draw[Line!60,line width=.55bp] (76,24)--(76,50) (121,24)--(121,50);
+\ico{83}{29}{7.8}{EB17}{Ink}\ico{95}{29}{7.8}{EB16}{Ink}
+\ico{107}{29}{6.5}{EA9A}{Ink}\midui{116}{29}{6}{\bfseries\textparagraph}
+\fill[WBlue!16] (89,34) rectangle (98,41.7);
+\foreach \i in {0,1,2,3}{
+\foreach \j in {0,1,2,3}{
+\pgfmathsetmacro{\adj}{(\i==3?0:mod(\j,2)*1.8)}
+\pgfmathsetmacro{\start}{80+10.3*\i+(\i==1?.5:(\i==2?1:0))*\adj}
+\draw[Ink,line width=.55bp] (\start,{35.5+1.56*\j}) -- ++({6.7-\adj},0);
+}}
+\draw[Line!75,line width=.55bp] (125,25) rectangle (153,41.4);
+\midui{139}{30}{6.3}{\romantext AaBb}\midui{139}{38}{5.3}{正文}
+\draw[WBlue,line width=.72bp,fill=WBlue!5] (155,25) rectangle (184,41.4);
+\midui{169.5}{30}{7}{\romantext\color{WBlue}\bfseries AaBb}\midui{169.5}{38}{5.3}{标题 1}
+\ico{191}{33}{5.8}{EAB4}{Ink}
+% “开始”选项卡下三个功能组的名称和对话框启动器。
+\midui{39}{47}{6.1}{字体}\dialogmark{71.5}
+\midui{98}{47}{6.1}{段落}\dialogmark{117}
+\midui{158}{47}{6.1}{样式}\dialogmark{195}
+% 实际 Word 内页，只取章标题和第一段。
+\fill[white] (8,56) rectangle (\ww-8,\hh-10);
+\draw[Line!65,line width=.55bp] (8,\hh-10)--(8,56)--(\ww-8,56)--(\ww-8,\hh-10);
+\node[anchor=north] at (100,58) {\includegraphics[width=176bp]{word-body.pdf}};
+\draw[black,line width=.72bp] (134.5,64)--(134.5,72);
+\tagmark{55}{68.6}{1}
+\tagmark{16.2}{84.5}{2}
+% 下方两组标注和功能区使用相同的组名。
+\draw[Line,line width=.55bp] (15,98)--(185,98);
+\tagmark{21}{110}{1}
+\ui{32}{110}{9.15}{\bfseries 章标题}
+\ui{99}{110}{8.15}{\color{Accent}样式}\ui{124}{110}{8.15}{标题 1}
+\setting{126}{字体}{黑体，小三，加粗}
+\fill[WBlue!13] (128,120.8) rectangle (138.4,131.2);
+\ico{133.2}{126}{9}{EAA3}{Ink}
+\setting{141}{段落}{居中对齐}
+\fill[WBlue!13] (95,135.8) rectangle (105.4,146.2);
+\foreach \dy/\dx in {-3/3.6,-1/2.4,1/3.6,3/2.4}
+  \draw[Ink,line width=.72bp] ({100.2-\dx},{141+\dy})--({100.2+\dx},{141+\dy});
+\draw[Line!75,line width=.55bp] (15,153)--(185,153);
+\tagmark{21}{165}{2}
+\ui{32}{165}{9.15}{\bfseries 正文段落}
+\ui{99}{165}{8.15}{\color{Accent}样式}\ui{124}{165}{8.15}{正文}
+\setting{181}{字体}{宋体，小四，常规}
+\setting{196}{段落}{两端对齐，首行缩进 2 字符}
+\ui{58}{211}{8.15}{1.5 倍行距，段前、段后均为 0 磅}
+\fill[Line] (\ww-5,57) rectangle (\ww-2.5,81);
+\fill[Panel] (0,\hh-10) rectangle (\ww,\hh);
+\ui{5}{\hh-5}{4.8}{第 1 页，共 1 页\quad 中文（中国）}
+\ico{\ww-74}{\hh-5}{6}{EC5E}{Ink}
+\midui{\ww-63}{\hh-5}{5.5}{–}
+\draw[Line,line width=.55bp] (\ww-57,\hh-5)--(\ww-29,\hh-5);
+\fill[WBlue] (\ww-44,\hh-7) rectangle (\ww-42.5,\hh-3);
+\midui{\ww-24}{\hh-5}{5.5}{+}
+\midui{\ww-11}{\hh-5}{4.8}{100\%}
+\draw[Line,line width=.55bp] (0,0) rectangle (\ww,\hh);
+\end{scope}}
+\newcommand\souttxt{ab\kern-5.8bp\raisebox{1.5bp}{\rule{5.8bp}{.55bp}}}
+\newcommand\pdfwin[4]{%
+\begin{scope}[shift={(#1,#2)}]
+\def\ww{#3}\def\hh{#4}
+\fill[Soft] (0,0) rectangle (\ww,\hh);
+\fill[Panel] (0,0) rectangle (\ww,12);
+\ico{7.8}{6}{7.8}{EAEB}{PDFRed}\ui{14}{6}{6.4}{demo.pdf}
+\windowbuttons{\ww}{Ink}
+\fill[white] (0,12) rectangle (\ww,26);
+\draw[Line!75,line width=.55bp] (0,12)--(\ww,12) (0,26)--(\ww,26);
+\ico{8}{19}{7}{EB94}{Ink}
+\draw[Line,line width=.55bp] (20,14.7) rectangle (32,23.2);
+\midui{26}{19}{6.1}{1}\ui{34.7}{19}{6.1}{/ 1}
+\draw[Line!70,line width=.55bp] (50,15)--(50,23);
+\midui{59}{19}{7.9}{–}
+\midui{78}{19}{6.1}{100\%}
+\midui{97}{19}{7.9}{+}
+\draw[Line!70,line width=.55bp] (105,15)--(105,23);
+\ico{\ww-35}{19}{7.6}{EA6D}{Ink}
+\ico{\ww-21}{19}{7.5}{EC74}{Ink}
+\ico{\ww-8}{19}{7.5}{EA7C}{Ink}
+\begin{scope}
+\clip (0,27) rectangle (\ww,\hh);
+\fill[white] (8,30) rectangle (\ww-8,\hh);
+\draw[Line!70,line width=.55bp] (8,\hh)--(8,30)--(\ww-8,30)--(\ww-8,\hh);
+% 与左侧同样裁取正文区域，去掉页眉、页码、预览标记及横线。
+\node[anchor=north] at (100,47) {\includegraphics[width=176bp]{latex-body.pdf}};
+\end{scope}
+\fill[Line] (\ww-4.8,32) rectangle (\ww-2.3,47);
+\draw[Line,line width=.55bp] (0,0) rectangle (\ww,\hh);
+\end{scope}}
+\definecolor{Side}{HTML}{333333}
+\definecolor{Bg}{HTML}{1E1E1E}
+\definecolor{Command}{HTML}{0000B0}
+\definecolor{Arg}{HTML}{9A2C0B}
+\definecolor{Dim}{HTML}{5C6A76}
+\newcommand\CS[1]{{\color{Command}\textbackslash{}#1}}
+\newcommand\AS[1]{\{\textcolor{Arg}{#1}\}}
+\newcommand\clineui[3]{%
+\pgfmathsetmacro{\posy}{31+(#1-1)*\rs}
+\midui{22.7}{\posy}{6.7}{\mono\color{Dim}#2}
+\ui{30}{\posy}{\csz}{\mono\color{Body}#3}}
+\newcommand\codewin[4]{%
+\begin{scope}[shift={(#1,#2)}]
+\def\ww{#3}\def\hh{#4}
+\colorlet{Back}{Bg}\colorlet{Body}{white!88!black}\colorlet{Command}{cyan!33!white}\colorlet{Arg}{orange!45!white}
+\colorlet{Active}{white!9!Bg}\colorlet{Dim}{white!57!black}\colorlet{Top}{black!82!white}\colorlet{Tabs}{black!85!white}\colorlet{Run}{green!50!white}
+\fill[Back] (0,0) rectangle (\ww,\hh);
+\fill[Top] (0,0) rectangle (\ww,11);
+\ico{7}{5.5}{7.4}{EB94}{Body}
+\midui{\ww/2}{5.5}{5.85}{\color{Body}demo.tex\enspace – \enspace Visual Studio Code}
+\windowbuttons{\ww}{Body}
+\fill[Side] (0,11) rectangle (15,\hh-9);
+\fill[white] (0,11.5) rectangle (1.1,25);
+\foreach \ii/\ch in {0/EAF0,1/EA6D,2/EA68,3/EB91,4/EAE6}{
+\ico{7.5}{18+13.1*\ii}{8.9}{\ch}{white!85!Side}}
+\ico{7.5}{\hh-16.3}{8.8}{EB51}{white!86!Side}
+\fill[Tabs] (15,11) rectangle (\ww,24);
+\fill[Back] (15,11) rectangle (76,24);
+\fill[VSBlue] (15,11) rectangle (76,11.8);
+\midui{22.5}{17.8}{6.05}{\romantext\color{VSBlue}\bfseries T\kern-.12em\raisebox{-.2ex}{E}\kern-.08em X}
+\ui{30}{17.8}{6.1}{\color{Body}demo.tex}
+\ico{70}{17.8}{5.5}{EA76}{Body}
+\ico{\ww-33}{17.5}{7.2}{EB2C}{Run}
+\ico{\ww-21}{17.5}{7.2}{EB56}{Body}
+\ico{\ww-8}{17.5}{7.2}{EA7C}{Body}
+\pgfmathsetmacro{\csz}{(\ww-35)/24.9}
+\pgfmathsetmacro{\rs}{(\hh-36)/7}
+\def\ln{5}
+\fill[Active] (15,{31+(\ln-1.5)*\rs}) rectangle (\ww-3,{31+(\ln-.5)*\rs});
+\clineui{1}{1}{\CS{documentclass}[cover=false,fonts=preview]}
+\clineui{2}{}{\AS{uststhesis}}
+\clineui{\ln-2}{2}{\CS{thesissetup}\{type=thesis\}}
+\clineui{\ln-1}{3}{\CS{begin}\AS{document}}
+\clineui{\ln}{4}{\CS{chapter}\{我的第一篇论文\}}
+\clineui{\ln+1}{5}{这是我用模板生成的第一页。}
+\clineui{\ln+2}{6}{\CS{end}\AS{document}}
+\fill[Dim!32!Back] (\ww-3,25) rectangle (\ww,45);
+\fill[VSBlue] (0,\hh-9) rectangle (\ww,\hh);
+\ico{6.5}{\hh-4.5}{5.6}{EA68}{white}
+\ui{11}{\hh-4.5}{5}{\color{white}main}
+\ui{\ww-111}{\hh-4.5}{5}{\color{white}行 4，列 1\quad 空格: 2\quad UTF-8\quad LF\quad LaTeX}
+\draw[Line,line width=.55bp] (0,0) rectangle (\ww,\hh);
+\end{scope}}
+\begin{document}
+% 版心宽约 415 磅。两边外框共用相同的上下边界。
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=0pt,outer sep=0pt},text=Ink]
+  \midui{100}{6.5}{11.5}{\romantext\bfseries Word\quad{\fs{10}\song\mdseries 所见即所得}}
+  \midui{314}{6.5}{11.5}{\romantext\bfseries LaTeX\quad{\fs{10}\song\mdseries 编译排版}}
+  \draw[Line,line width=.55bp] (207,0)--(207,258);
+  \wordwin{0}{21}{200}{237}
+  \codewin{214}{21}{200}{105}
+  \draw[black,line width=.96bp,-{Stealth[length=5.6bp,width=4bp]}] (314,132)--(314,152);
+  \ui{320}{142}{9.6}{\song 编译}
+  \pdfwin{214}{158}{200}{100}
+\end{tikzpicture}
+\end{document}
