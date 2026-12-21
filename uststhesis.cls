@@ -173,8 +173,19 @@
   \tl_replace_all:Nnn \l_tmpa_tl {）} {\kern4.07bp）}
   \tl_use:N \l_tmpa_tl
 }
+% Word 导出的性质栏为 15.12 磅楷体，每个汉字占 15 磅。
+\cs_new_protected:Npn \Utypechars #1 {
+  \group_begin:
+    \Ukaiface \Usize{15.12}{18} \xeCJKsetup{PunctStyle=plain}
+    \tl_map_inline:nn {#1} {\makebox[15bp][l]{##1}}
+  \group_end:
+}
 \ExplSyntaxOff
-\newcommand\Ucheck[1]{\tikz[baseline=-.6bp,x=1bp,y=1bp]{\draw[line width=.65bp](0,0)rectangle(10,10);\ifdefstring{\U@type}{#1}{\draw[line width=1bp](1,5)--(4,2)--(9,9);}{}}}
+% Word 封面的方框占一个 15 磅字格，框线外沿宽约 10.1 磅；两项间隔七个半角空格。
+\newcommand\Ucheck[1]{\makebox[15bp][l]{\kern2.35bp%
+  \tikz[baseline=-.9bp,x=1bp,y=1bp]{%
+    \draw[line width=.65bp](0,0)rectangle(9.45,9.45);
+    \ifdefstring{\U@type}{#1}{\draw[line width=1bp](1,4.75)--(3.8,1.9)--(8.45,8.45);}{}}}}
 \newcommand\Uboxfield[3]{\put(#1,-136.6){\framebox(#2,42.5)[l]{\hspace{5.5bp}\Ukaiface\Usize{15}{18}#3}}}
 \newcommand\Urow[3]{\put(157,-#1){\makebox[75bp][l]{\bfseries#2}}\put(248,-#1){%
  \makebox[206bp]{\adjustbox{max width=202bp}{\Ukaiface#3}}%
@@ -197,7 +208,8 @@
  \put(78,-389.3){\Ukaiface\bfseries 题\hspace{15bp}目}%
  \put(129,-394.3){\rule{358.5bp}{.5bp}}\put(72,-428.6){\rule{415.5bp}{.5bp}}%
  \put(129,-389.3){\usebox{\Utitlebox}}%
- \put(0,-475){\makebox[\paperwidth]{\Ukaiface 性\hspace{15bp}质：毕业设计\Ucheck{design}\hspace{61bp}毕业论文\Ucheck{thesis}}}%
+ \put(166.45,-474.96){\Utypechars{性}\hspace{15bp}\Utypechars{质：毕业设计}\Ucheck{design}%
+   \hspace{52.5bp}\Utypechars{毕业论文}\Ucheck{thesis}}%
  \Usongface\Urow{522.5}{院\hspace{30bp}系：}{\U@college}\Urow{551.3}{专\hspace{30bp}业：}{\U@major}%
  \Urow{580.4}{年\hspace{30bp}级：}{\U@cohort}\Urow{609.2}{姓\hspace{30bp}名：}{\U@author}%
  \Urow{638}{指导教师：}{\U@advisor}\Urow{666.8}{}{\U@coadvisor}%
