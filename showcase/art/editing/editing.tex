@@ -206,16 +206,16 @@
 \ui{\ww-111}{\hh-4.5}{5}{\color{white}行 4，列 1\quad 空格: 2\quad UTF-8\quad LF\quad LaTeX}
 \draw[Line,line width=.55bp] (0,0) rectangle (\ww,\hh);
 \end{scope}}
+% 两页分别供图 1.1 的两个子图调用。两幅图的外框均为 200 × 237 磅。
+\tikzset{editing window/.style={x=1bp,y=-1bp,every node/.style={inner sep=0pt,outer sep=0pt},text=Ink}}
 \begin{document}
-% 版心宽约 415 磅。两边外框共用相同的上下边界。
-\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=0pt,outer sep=0pt},text=Ink]
-  \midui{100}{6.5}{11.5}{\romantext\bfseries Word\quad{\fs{10}\song\mdseries 所见即所得}}
-  \midui{314}{6.5}{11.5}{\romantext\bfseries LaTeX\quad{\fs{10}\song\mdseries 编译排版}}
-  \draw[Line,line width=.55bp] (207,0)--(207,258);
-  \wordwin{0}{21}{200}{237}
-  \codewin{214}{21}{200}{105}
-  \draw[black,line width=.96bp,-{Stealth[length=5.6bp,width=4bp]}] (314,132)--(314,152);
-  \ui{320}{142}{9.6}{\song 编译}
-  \pdfwin{214}{158}{200}{100}
+\begin{tikzpicture}[editing window]
+  \wordwin{0}{0}{200}{237}
+\end{tikzpicture}
+\begin{tikzpicture}[editing window]
+  \codewin{0}{0}{200}{105}
+  \draw[black,line width=.96bp,-{Stealth[length=5.6bp,width=4bp]}] (100,111)--(100,131);
+  \ui{106}{121}{9.6}{\song 编译}
+  \pdfwin{0}{137}{200}{100}
 \end{tikzpicture}
 \end{document}

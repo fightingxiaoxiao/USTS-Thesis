@@ -140,7 +140,7 @@ latexmk -xelatex showcase.tex
 
 ### 图 1.1 的界面示意图
 
-插图已预编译为 `showcase/art/editing.pdf`，日常写作无需重建。若需调整标注，请进入 `showcase/art/editing`，修改 `editing.tex` 并运行 `xelatex -output-directory=.. editing.tex`。返回项目根目录后重新编译展示稿。
+两幅子图分别取自 `showcase/art/editing.pdf` 的第 1 页（Word）和第 2 页（LaTeX）。子图题和总图题在 `showcase/chapters/setup.tex` 中设置。日常写作无需重建插图。若需调整标注，请进入 `showcase/art/editing`，修改 `editing.tex` 并运行 `xelatex -output-directory=.. editing.tex`。返回项目根目录后重新编译展示稿。
 
 - Word 和 PDF 窗口分别嵌入 `word-body.pdf` 和 `latex-body.pdf`。两份素材取自 Word 导出稿和 `demo.tex` 的编译稿，只保留章标题和首段。界面控件和编号用 TikZ 绘制，实际按钮位置可能因版本而异。
 - 源码窗口按六行练习文件绘制。若更换练习内容，请同步更新图中的代码行、两份内页及编号位置。重绘时使用 Arial、微软雅黑、宋体、Times New Roman 和 Menlo 或 Consolas。

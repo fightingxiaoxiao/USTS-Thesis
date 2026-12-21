@@ -5,7 +5,16 @@ LaTeX 是一种文档排版系统。图\ref{fig:editing}用同一段文字演示
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{showcase/art/editing.pdf}
+  \begin{subfigure}{.48\linewidth}
+    \centering
+    \includegraphics[page=1,width=\linewidth]{showcase/art/editing.pdf}
+    \caption{Word}\label{fig:editing-word}
+  \end{subfigure}\hfill
+  \begin{subfigure}{.48\linewidth}
+    \centering
+    \includegraphics[page=2,width=\linewidth]{showcase/art/editing.pdf}
+    \caption{LaTeX}\label{fig:editing-latex}
+  \end{subfigure}
   \caption{两种文档编辑方式}\label{fig:editing}
 \end{figure}
 
