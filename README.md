@@ -12,7 +12,7 @@ LaTeX 是一种文档排版系统，常用于编写学术论文、专著和技�
 
 - **设置章标题**　在 Word 里选中第一行，应用预先设好的“标题 1”样式。在 `demo.tex` 中，第 4 行用 `\chapter{我的第一篇论文}` 标明章标题，模板会在编译时添加章号。图中只展示文稿内容，实际练习页保留页眉和预览标记。
 - **插入图片**　在 Word 中插入 `showcase/art/lake.png`，调整宽度，将图片所在段落居中，再插入题注。`photo.tex` 使用同一张图的矢量版 `showcase/art/lake.pdf`。在项目根目录运行 `latexmk -xelatex photo.tex`。把第 8 行的 `8cm` 改为 `6cm` 后重新编译，观察图片宽度和位置。
-- **更新图号**　在 Word 中用“交叉引用”插入图号，调整图片顺序后更新域。用 LaTeX 时，在 `photo.tex` 末尾的 `\end{document}` 之前写入 `见图\ref{fig:lake}。`，重新编译。第 11 行设置的标签 `fig:lake` 将引用和图片关联起来。
+- **更新图号**　在 Word 中用“交叉引用”插入图号，调整图片顺序后更新域。用 LaTeX 时，在 `photo.tex` 末尾的 `\end{document}` 之前写入 `见\figref{fig:lake}。`，重新编译。第 11 行设置的标签 `fig:lake` 将引用和图片关联起来。在展示稿中引用子图时，直接写 `\figref{fig:editing-word}` 即可得到“图 1.1(a)”，整个引用链接到对应子图。
 
 初次练习用 `demo.tex`。它只有一页，展示章标题和正文。正式写作从 `main.tex` 开始，修改标题后重新编译即可更新目录。
 
@@ -170,7 +170,7 @@ advisor={指导教师甲}, coadvisor={指导教师乙},
 
 - 摘要在 chapters/abstract.tex。按顺序填写 \CNabstract{摘要}{关键词} 和 \ENabstract{摘要}{关键词}。摘要中不插入文献标注。
 - 新增一章时创建 chapters/review.tex，在文件开头写 \chapter{文献综述}，然后在 main.tex 的对应位置加 \input{chapters/review}。正文用 \section、\subsection、\subsubsection，目录自动列出前三层。目录和正文的层级编号会在每个分隔点后增加四分之一字宽，无需手工加空格。普通小数、交叉引用、图表和公式编号沿用原间距。结论和致谢使用 \Uconclusion 和 \Uthanks。
-- 图表代码放在首次引用附近，优先使用 [htbp]。图题写在图后，表题写在表前，均居中。图表文字默认为五号，编号与标题间隔一字。外部图片内的文字需在原图中调整。将 \label 放在 \caption 后，正文写图\ref{fig:network}、表\ref{tab:time}、式\eqref{eq:finish}。数学环境和插图示例见 chapters/methods.tex，普通表格见 chapters/results.tex。
+- 图表代码放在首次引用附近，优先使用 [htbp]。图题写在图后，表题写在表前，均居中。图表文字默认为五号，编号与标题间隔一字。外部图片内的文字需在原图中调整。将 \label 放在 \caption 后，正文写 `\figref{fig:network}`、`表\ref{tab:time}`、`式\eqref{eq:finish}`。使用子图时，在导言区加载 `\usepackage{subcaption}`，再将子图的标签填入 `\figref`。数学环境和插图示例见 chapters/methods.tex，普通表格见 chapters/results.tex。
 - 多页表格参照 chapters/appendix.tex，使用 longtable。续表命令 \Ucontinued{列数}{表头} 中列数要与表格一致。
 
 ## 在论文中插入程序

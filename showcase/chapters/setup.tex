@@ -5,7 +5,7 @@ LaTeX 是一种文档排版系统，常用于编写学术论文、专著和技�
 
 在 Word 中撰写论文时，作者可以直接在页面上编辑文字，随即看到排版效果，这就是“所见即所得”。而在使用 LaTeX 时，作者先将正文和排版命令写入扩展名为 \texttt{.tex} 的源文件，再由程序按模板排版并生成 PDF，这一过程称为编译。文稿修订后，重新编译即可更新目录、图表编号和交叉引用。
 
-以章标题为例，在 Word 中选中第一行，应用“开始”选项卡中的“标题 1”样式，即可得到图\ref{fig:editing}（\subref{fig:editing-word}）所示的排版效果。在 LaTeX 中，则用 \cmd{chapter} 命令开始新的一章，如图\ref{fig:editing}（\subref{fig:editing-latex}）第 4 行所示。作者只需在花括号内填写章名，模板便会在编译时自动编号，并统一设置标题的字体、字号和对齐方式。
+以章标题为例，在 Word 中选中第一行，应用“开始”选项卡中的“标题 1”样式，即可得到\figref{fig:editing-word}所示的排版效果。在 LaTeX 中，则用 \cmd{chapter} 命令开始新的一章，如\figref{fig:editing-latex}第 4 行所示。作者只需在花括号内填写章名，模板便会在编译时自动编号，并统一设置标题的字体、字号和对齐方式。
 
 \begin{figure}[htbp]
   \centering
@@ -23,9 +23,9 @@ LaTeX 是一种文档排版系统，常用于编写学术论文、专著和技�
 \end{figure}
 
 \clearpage
-章标题通常采用统一的格式，而插图的宽度和对齐方式往往需要单独设置。以图\ref{fig:picture}中的“湖畔日出”为例，图片宽 8 厘米，水平居中，图号和图名位于图片下方。在 Word 中，可从“插入”选项卡选择“图片”，载入 \texttt{showcase/art} 文件夹中的 \texttt{lake.png}，再按图\ref{fig:picture}（\subref{fig:picture-word}）所示在“图片格式”中设置图宽。将图片设为“嵌入型”并将所在段落居中后，右键单击图片，选择“插入题注”并填写图名。
+章标题通常采用统一的格式，而插图的宽度和对齐方式往往需要单独设置。以\figref{fig:picture}中的“湖畔日出”为例，图片宽 8 厘米，水平居中，图号和图名位于图片下方。在 Word 中，可从“插入”选项卡选择“图片”，载入 \texttt{showcase/art} 文件夹中的 \texttt{lake.png}，再按\figref{fig:picture-word}所示在“图片格式”中设置图宽。将图片设为“嵌入型”并将所在段落居中后，右键单击图片，选择“插入题注”并填写图名。
 
-使用 LaTeX 时，可将这些设置直接写入源文件。图\ref{fig:picture}（\subref{fig:picture-latex}）所示的代码取自 \texttt{photo.tex}。第 7 行用 \cmd{centering} 使图片水平居中，第 8、9 行用 \cmd{includegraphics} 载入图片。其中，方括号内的 \texttt{width=8cm} 指定图宽，花括号内填写文件路径。第 10 行用 \cmd{caption} 设置图名，图号由模板自动生成。
+使用 LaTeX 时，可直接在源文件中设置图宽、对齐方式和题注。\figref{fig:picture-latex}所示的代码取自 \texttt{photo.tex}。第 7 行用 \cmd{centering} 使图片水平居中，第 8、9 行用 \cmd{includegraphics} 载入图片。其中，方括号内的 \texttt{width=8cm} 指定图宽，花括号内填写文件路径。第 10 行用 \cmd{caption} 设置图名，图号由模板自动生成。
 
 \begin{figure}[htbp]
   \centering
@@ -42,10 +42,10 @@ LaTeX 是一种文档排版系统，常用于编写学术论文、专著和技�
   \caption{插入图片并设置格式}\label{fig:picture}
 \end{figure}
 
-由于文件路径和排版参数分别指定，更换图片时只需修改路径，原有的宽度和对齐方式保持不变。若只需调整图宽，则可保留原路径，修改 \texttt{width} 的值。例如，按第\ref{sec:demo}节的方法编译 \texttt{photo.tex}，再将第 8 行的 \texttt{8cm} 改为 \texttt{6cm} 并重新编译。与图\ref{fig:picture}中的结果相比，图片等比例缩小，仍保持水平居中。
+由于文件路径和排版参数分别指定，更换图片时只需修改路径，原有的宽度和对齐方式保持不变。若只需调整图宽，则可保留原路径，修改 \texttt{width} 的值。例如，按第\ref{sec:demo}节的方法编译 \texttt{photo.tex}，再将第 8 行的 \texttt{8cm} 改为 \texttt{6cm} 并重新编译。与\figref{fig:picture}中的结果相比，图片等比例缩小，仍保持水平居中。
 
 \clearpage
-除了调整单幅图片的大小，修订论文时还可能需要调整插图顺序。此时，题注和正文中的图号也应同步更新。为此，LaTeX 通过标签建立交叉引用。例如，图\ref{fig:picture}（\subref{fig:picture-latex}）第 11 行用 \verb|\label{fig:lake}| 为湖景图指定了标签，正文中便可用 \verb|\ref{fig:lake}| 引用该图的编号。复用第 6 至 12 行的代码插入其他图片时，除修改文件路径和图名外，还应为新图指定不同的标签。
+除了调整单幅图片的大小，修订论文时还可能需要调整插图顺序。此时，题注和正文中的图号也应同步更新。为此，LaTeX 通过标签建立交叉引用。例如，\figref{fig:picture-latex}第 11 行用 \verb|\label{fig:lake}| 为湖景图指定了标签，正文中便可用 \verb|\figref{fig:lake}| 引用这幅图。复用第 6 至 12 行的代码插入其他图片时，除修改文件路径和图名外，还应为新图指定不同的标签。
 
 与作者指定的标签不同，图号由程序根据插图顺序自动生成。以逐章编号为例，若在第二章的第一幅图之前新增一幅插图，原图的编号将由 2.1 变为 2.2。由于正文中的引用仍指向原图的标签，重新编译后，题注和各处引用的图号便会一并更新。表\ref{tab:editors}归纳了修改章名、更换图片和调整插图顺序对排版结果的影响。
 
@@ -68,7 +68,7 @@ LaTeX 是一种文档排版系统，常用于编写学术论文、专著和技�
 
 解压后，找到同时放有 \texttt{demo.tex} 和 \texttt{install} 文件夹的目录，保留全部文件。
 
-\texttt{demo.tex} 是第一份练习，打开它可以看到图\ref{fig:editing}中的六行代码。接着用 \texttt{hello.tex} 练习修改正文，用 \texttt{photo.tex} 练习插图。正式写论文时，打开学生写作包中的 \texttt{main.tex}，填写封面信息，再分章写作。
+\texttt{demo.tex} 是第一份练习，内容见\figref{fig:editing-latex}。接着用 \texttt{hello.tex} 练习修改正文，用 \texttt{photo.tex} 练习插图。正式写论文时，打开学生写作包中的 \texttt{main.tex}，填写封面信息，再分章写作。
 
 \clearpage
 \section{配置 LaTeX 环境}\label{sec:environment}
@@ -99,7 +99,7 @@ Windows 用户在放着 \texttt{demo.tex} 的文件夹地址栏输入 \texttt{cm
 
 进入模板文件夹后，输入下面这行命令，按回车，等待编译结束。
 \terminalcommand{demo}
-打开同一文件夹里新生成的 \texttt{demo.pdf}。看到“我的第一篇论文”就说明编译成功了。图\ref{fig:editing}只展示正文区域，完整练习页上方还有页眉和“预览稿”标记。
+打开同一文件夹里新生成的 \texttt{demo.pdf}。看到“我的第一篇论文”就说明编译成功了。\figref{fig:editing-latex}中的 PDF 只展示正文区域，完整练习页上方还有页眉和“预览稿”标记。
 
 若找不到 \texttt{demo.tex}，请确认当前文件夹里能直接看到它。
 

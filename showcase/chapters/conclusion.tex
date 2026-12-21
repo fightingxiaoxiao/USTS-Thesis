@@ -1,8 +1,8 @@
 % !TeX root = ../../showcase.tex
 \Uconclusion\label{end:conclusion}
-本例把同一组采样值排成公式、图和表，再用两种方式核对结果。由表\ref{tab:observations}可知，最后一次记录为 $11.1\,\mathrm{cm}$，相应的参考位置为 $10.0\,\mathrm{cm}$。二者相差 $1.1\,\mathrm{cm}$，超过示例设定的阈值。图\ref{fig:curve}中的最后一个点、图\ref{fig:pair}（\subref{fig:review}）中的圆点和第\ref{ch:algorithm}章程序输出的序号均指向这条记录。
+本例把同一组采样值排成公式、图和表，再用两种方式核对结果。由表\ref{tab:observations}可知，最后一次记录为 $11.1\,\mathrm{cm}$，相应的参考位置为 $10.0\,\mathrm{cm}$。二者相差 $1.1\,\mathrm{cm}$，超过示例设定的阈值。\figref{fig:curve}中的最后一个点、\figref{fig:review}中的圆点和第\ref{ch:algorithm}章程序输出的序号均指向这条记录。
 
-对六个偏差取绝对值后求和，结果为 $1.9\,\mathrm{cm}$。按式\eqref{eq:metrics}计算，平均绝对误差约为 $0.317\,\mathrm{cm}$，均方根误差约为 $0.474\,\mathrm{cm}$。第六条记录的偏差平方为 $1.21\,\mathrm{cm}^2$，六条记录的偏差平方和为 $1.35\,\mathrm{cm}^2$。这解释了为什么图\ref{fig:route}中的两条计算路径会得出不同结果。
+对六个偏差取绝对值后求和，结果为 $1.9\,\mathrm{cm}$。按式\eqref{eq:metrics}计算，平均绝对误差约为 $0.317\,\mathrm{cm}$，均方根误差约为 $0.474\,\mathrm{cm}$。第六条记录的偏差平方为 $1.21\,\mathrm{cm}^2$，六条记录的偏差平方和为 $1.35\,\mathrm{cm}^2$。这解释了为什么\figref{fig:route}中的两条计算路径会得出不同结果。
 
 \guideheading{结论页的写法}
 结论独立起页，不加章号，自动列入目录。可在结论中用 \cmd{ref} 回指图表，用 \cmd{eqref} 回指公式。下例给出从结论到附录的文件顺序，具体调用见入口文件末尾。

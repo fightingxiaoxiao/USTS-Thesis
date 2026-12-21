@@ -372,6 +372,12 @@
   \fi
  \fi}
 \RequirePackage[hidelinks,unicode,bookmarksnumbered,hypertexnames=false]{hyperref}
-\pdfstringdefDisableCommands{\def\Uappname{附录 }\def\Uappgap{ }\def\hspace#1{}\def\Ublue{}\def\Ublack{}}
+% 使用子图自己的标签生成完整编号，保留子题注默认的 (a)、(b)。
+\AddToHook{package/subcaption/after}{%
+  \labelformat{subfigure}{\thefigure(#1)}%
+  \captionsetup[subfigure]{hypcap=true}}
+% “图”和完整编号共用一个链接，避免“图”和编号在行末分开。
+\DeclareRobustCommand{\figref}[1]{\hyperref[#1]{图~\ref*{#1}}}
+\pdfstringdefDisableCommands{\def\figref#1{图\ref{#1}}\def\Uappname{附录 }\def\Uappgap{ }\def\hspace#1{}\def\Ublue{}\def\Ublack{}}
 \AtBeginDocument{\Ubody\hypersetup{pdftitle={\U@title},pdfauthor={\U@author}}}
 \endinput

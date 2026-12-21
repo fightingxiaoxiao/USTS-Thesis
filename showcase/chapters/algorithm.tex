@@ -1,7 +1,7 @@
 % !TeX root = ../../showcase.tex
 \chapter{代码排版}\label{ch:algorithm}
 \section{用伪代码表示循环}
-对表\ref{tab:observations}的每行重复图\ref{fig:flow}中的判断，依次记下需要复核的行号。下例使用 \texttt{algpseudocode}，在环境后写 \verb|[1]| 即可逐行编号\cite{algorithmicx}。
+对表\ref{tab:observations}的每行重复\figref{fig:flow}中的判断，依次记下需要复核的行号。下例使用 \texttt{algpseudocode}，在环境后写 \verb|[1]| 即可逐行编号\cite{algorithmicx}。
 \snippet{algorithm}
 {\Usmall\renderexample{algorithm}\par}
 \section{从源文件插入程序}
@@ -22,4 +22,4 @@
 \subsection{在正文中直接输入}
 短程序可以写在 \texttt{thesiscode} 环境内。起止命令各占一行，代码按原样输入。
 \samplepair{inlinecode}
-用 \verb|代码\ref{code:mae}| 引用代码\ref{code:mae}。结果与图\ref{fig:route}左侧一致。
+用 \verb|代码\ref{code:mae}| 引用代码\ref{code:mae}。结果与\figref{fig:route}左侧一致。
