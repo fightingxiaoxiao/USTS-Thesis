@@ -4,17 +4,48 @@
 
 ## 第一次用模板生成 PDF
 
-1. [下载模板 ZIP](https://github.com/fightingxiaoxiao/USTS-Thesis/archive/refs/heads/main.zip)，解压整个文件夹。首次使用时，Windows 用户安装完整版 [TeX Live](https://www.tug.org/texlive/windows.html)，macOS 用户安装 [MacTeX](https://www.tug.org/mactex/)。
-2. 找到 `demo.tex`，在它所在的文件夹打开终端。输入 `latexmk -xelatex demo.tex`，按回车。打开新生成的 `demo.pdf`，查看章标题“我的第一篇论文”。
-3. 运行 `latexmk -xelatex hello.tex`，打开 `hello.pdf`。用文本编辑器把 `hello.tex` 里的 `Hello, World!` 改成“你好，苏州科技大学！”，保存后再运行同一条命令。重新打开 PDF，看看正文是否已经换成中文。
+### 1. 下载模板
 
-**怎样在文件夹里打开终端？** Windows 用户在文件夹地址栏输入 `cmd`，按回车。macOS 用户打开“终端”，输入 `cd` 和一个空格，把文件夹拖进终端窗口，再按回车。
+[下载模板 ZIP](https://github.com/fightingxiaoxiao/USTS-Thesis/archive/refs/heads/main.zip)，解压整个文件夹。找到 `demo.tex`，保留同一文件夹里的其他文件。
+
+### 2. 配置 LaTeX 环境
+
+按自己的系统选择一项。已经装过的同学直接做下面的检查。
+
+- **Windows**　打开 [TeX Live 下载页](https://www.tug.org/texlive/windows.html#install)，下载并运行 `install-tl-windows.exe`。保留默认的完整安装方案，点击“安装”，联网等待安装完成。
+- **macOS**　打开 [MacTeX 下载页](https://www.tug.org/mactex/mactex-download.html)，下载并双击 `MacTeX.pkg`，按提示完成安装。
+
+Windows 用户按 Win + R，输入 `cmd`，按回车。macOS 用户按 Command + 空格键，搜索并打开“终端”。在新窗口中逐行输入下面的命令，每行按一次回车。
+
+~~~sh
+xelatex --version
+latexmk -v
+biber --version
+~~~
+
+依次看到 XeTeX、Latexmk 和 Biber 的版本信息，就可以开始编译了。如果找不到命令，先关闭窗口，重新打开后再试。如果仍有一条不能运行，检查是否完整安装，并尝试用 TeX Live Manager（Windows）或 TeX Live Utility（macOS）更新后重试。
+
+### 3. 编译示例文件
+
+Windows 用户在放着 `demo.tex` 的文件夹地址栏输入 `cmd`，按回车。macOS 用户在终端输入 `cd` 和一个空格，把这个文件夹拖进终端窗口，再按回车。
+
+~~~sh
+latexmk -xelatex demo.tex
+~~~
+
+打开新生成的 `demo.pdf`，查看章标题“我的第一篇论文”。如果提示找不到 `demo.tex`，请确认进入的是能直接看到这个文件的那一层文件夹。
+
+**可选的编辑器**　安装 [VS Code](https://code.visualstudio.com/download)，在左侧“扩展”中安装 James Yu 发布的 [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop)。打开包含 `demo.tex` 的整个文件夹，选中 `demo.tex`。从“查看”菜单打开“命令面板”，执行“构建 LaTeX 项目”，完成后再执行“查看 LaTeX PDF 文件”。模板已在 `.vscode/settings.json` 中配置好编译命令。
+
+### 4. 修改 Hello, World!
+
+运行 `latexmk -xelatex hello.tex`，打开 `hello.pdf`。用文本编辑器把 `hello.tex` 里的 `Hello, World!` 改成“你好，苏州科技大学！”，保存后再运行同一条命令。重新打开 PDF，看看正文是否已经换成中文。
 
 两个练习都跳过封面，页顶会显示“预览稿”。练习时保留全部文件，无需修改字体设置。
 
 ## 练习之后
 
-- **查找示例**　打开[展示稿](showcase.pdf)。第 1 章在 PDF 第 6、7 页。第 2 至 10 章介绍标题与交叉引用、公式、插图、数据曲线、表格、流程图、技术路线图、算法和文献引用。附录 C 提供 64 个示例入口。
+- **查找示例**　打开[展示稿](showcase.pdf)。第 1 章在 PDF 第 6 至 8 页。第 2 至 10 章介绍标题与交叉引用、公式、插图、数据曲线、表格、流程图、技术路线图、算法和文献引用。附录 C 提供 64 个示例入口。
 - **开始写论文**　打开 [main.tex](main.tex) 填写封面信息，再修改 `chapters` 文件夹里的章节。正式稿默认严格检查字体。
 - **重新生成展示稿**　在项目根目录执行 `latexmk -xelatex showcase.tex`。详见[展示模板使用说明](showcase/README.md)。
 

@@ -1,0 +1,3 @@
+xelatex --version
+latexmk -v
+biber --version

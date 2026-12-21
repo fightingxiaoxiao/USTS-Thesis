@@ -1,29 +1,54 @@
 % !TeX root = ../../showcase.tex
 \chapter{第一次用模板生成 PDF}\label{ch:setup}
 \section{下载模板}
-点击\href{https://github.com/fightingxiaoxiao/USTS-Thesis/archive/refs/heads/main.zip}{\textcolor{GuideBlue}{下载模板压缩包}}，将压缩包解压到桌面。如果已经拿到老师发的压缩包，直接解压即可。
+点击\guidelink{https://github.com/fightingxiaoxiao/USTS-Thesis/archive/refs/heads/main.zip}{下载模板压缩包}，将压缩包解压到桌面。如果已经拿到老师发的压缩包，直接解压即可。
 
 也可以打开下面的项目主页，点击 \texttt{Code}，再选 \texttt{Download ZIP}。
-\par\noindent\hspace*{24bp}\href{https://github.com/fightingxiaoxiao/USTS-Thesis}{\textcolor{GuideBlue}{\texttt{github.com/fightingxiaoxiao/USTS-Thesis}}}\par
+\par\noindent\hspace*{24bp}\guidelink{https://github.com/fightingxiaoxiao/USTS-Thesis}{\texttt{github.com/fightingxiaoxiao/USTS-Thesis}}\par
 
 打开解压后的文件夹，找到 \texttt{demo.tex} 和 \texttt{uststhesis.cls}。前者是示例，后者负责排版。请在这个文件夹里练习，保留全部文件。
 
+\section{配置 LaTeX 环境}\label{sec:environment}
+把 \texttt{.tex} 文件排成 PDF 的过程叫作编译。先按自己的操作系统安装一套排版工具。已经安装过的同学可以直接检查能否运行。
+
+\guideheading{Windows 安装 TeX Live}
+打开 \guidelink{https://www.tug.org/texlive/windows.html\#install}{TeX Live 下载页}，在 Easy install 下点击 \texttt{install-tl-windows.exe}。双击下载好的文件，保留默认的完整安装方案，点击“安装”。安装过程中需要联网下载文件，请等到提示安装完成再关闭窗口。
+
+\guideheading{macOS 安装 MacTeX}
+打开 \guidelink{https://www.tug.org/mactex/mactex-download.html}{MacTeX 下载页}，点击 \texttt{MacTeX.pkg}。下载完成后双击安装包，按提示点“继续”和“安装”。看到安装成功的提示后，关闭安装窗口。
+
+\guideheading{检查能否运行}
+Windows 用户按 Win + R，输入 \texttt{cmd}，按回车。macOS 用户按 Command + 空格键，搜索并打开“终端”。
+
+在新窗口中逐行输入下面三条命令，每输完一行按一次回车。
+\terminalcommand{environment}
+第一条应显示 XeTeX 和版本号，第二条显示 Latexmk 的版本，第三条显示 Biber 的版本。三条都有版本信息，就可以开始编译了。
+
+\clearpage
 \section{编译示例文件}\label{sec:demo}
-把 \texttt{.tex} 文件变成 PDF 的过程叫作编译。第一次使用时，Windows 用户安装完整版 \href{https://www.tug.org/texlive/windows.html}{\textcolor{GuideBlue}{TeX Live}}，macOS 用户安装 \href{https://www.tug.org/mactex/}{\textcolor{GuideBlue}{MacTeX}}。已经安装的同学可以直接开始。
+\guideheading{进入模板文件夹}
+先找到解压后的 \texttt{demo.tex}。接下来要在它所在的文件夹里运行命令。
 
-\guideheading{打开终端}
-Windows 用户在放着 \texttt{demo.tex} 的文件夹里，点击窗口上方的地址栏，输入 \texttt{cmd}，按回车。
+Windows 用户打开这个文件夹，点击窗口上方的地址栏，输入 \texttt{cmd}，按回车。在新打开的窗口里继续操作。
 
-macOS 用户打开“终端”，输入 \texttt{cd} 和一个空格，把放着 \texttt{demo.tex} 的文件夹拖进终端窗口，按回车。
+macOS 用户回到刚才的终端，输入 \texttt{cd} 和一个空格，把这个文件夹拖进终端窗口，按回车。
 
-\guideheading{输入命令}
+\guideheading{生成第一份 PDF}
 输入下面这行命令，按回车。窗口里会滚过很多行文字，等它停下来。
 \terminalcommand{demo}
 打开同一文件夹里新生成的 \texttt{demo.pdf}。看到章标题“我的第一篇论文”，就说明编译成功了。练习文件的页顶会显示“预览稿”。
 
-\guideheading{没有生成 PDF 时}
-如果提示找不到 \texttt{latexmk}，安装完成后重新打开终端。如果提示找不到 \texttt{demo.tex}，请回到存放这个文件的文件夹，按上面的方法重新打开终端。
+\guideheading{遇到问题时}
+如果系统提示找不到命令，先关闭窗口，再按上一页的方法打开新窗口，重新检查三条命令。如果仍有一条不能运行，请检查是否已完整安装，并用 TeX Live Manager（Windows）或 TeX Live Utility（macOS）更新后重试。
 
+如果提示找不到 \texttt{demo.tex}，请打开能直接看到 \texttt{demo.tex} 的那一层文件夹，按本节开头的方法重新进入，再运行编译命令。
+
+\guideheading{用 VS Code 编辑和编译（可选）}
+如果希望在同一个窗口里写正文和看 PDF，可以安装 \guidelink{https://code.visualstudio.com/download}{VS Code}。打开左侧“扩展”，搜索并安装 James Yu 发布的 \guidelink{https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop}{LaTeX Workshop}。
+
+选择“文件”中的“打开文件夹”，选中包含 \texttt{demo.tex} 的整个文件夹。模板已配好编译命令。打开 \texttt{demo.tex}。
+
+从“查看”菜单打开“命令面板”，搜索并执行“构建 LaTeX 项目”。完成后再次打开命令面板，执行“查看 LaTeX PDF 文件”。英文界面下分别搜索 \texttt{Build LaTeX project} 和 \texttt{View LaTeX PDF file}。
 \clearpage
 \section{写一个最小示例 Hello, World!}\label{sec:hello}
 用文本编辑器（如 VS Code）打开同一文件夹里的 \texttt{hello.tex}。下面五行就是一份完整的文件。
@@ -43,4 +68,4 @@ macOS 用户打开“终端”，输入 \texttt{cd} 和一个空格，把放着 
 重新打开 \texttt{hello.pdf}。看到自己写的中文，就完成了第一次修改。以后每次改完文字，都要先保存，再编译，才能在 PDF 里看到新内容。
 
 \guideheading{接下来写什么}
-试着把 \texttt{demo.tex} 中的“我的第一篇论文”改成自己的章名，再运行第 1.2 节的命令。正式写论文时，从学生写作包的 \texttt{main.tex} 开始。需要插图、表格或公式时，按目录查找对应示例即可。
+试着把 \texttt{demo.tex} 中的“我的第一篇论文”改成自己的章名，再运行第\ref{sec:demo}节的命令。正式写论文时，从学生写作包的 \texttt{main.tex} 开始。需要插图、表格或公式时，按目录查找对应示例即可。

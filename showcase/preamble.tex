@@ -13,6 +13,7 @@
 \setlength{\GuideCodeShift}{1.5bp}
 % 等宽字体仅用于展示稿的命令、选项、文件路径和源代码，直接读取 TeX Live 字体。
 \setmonofont{lmmono10-regular.otf}[Scale=0.95,Ligatures=NoCommon]
+\newcommand{\guidelink}[2]{\href{#1}{\textcolor{GuideLink}{#2}}}
 \newcommand{\cmd}[1]{\leavevmode{\ttfamily\color{GuideBlue}\textbackslash{}#1}}
 % 代码块的留白独立于论文正文，连续代码块之间只取较大的间距。
 \newsavebox{\GuideCodeBody}

@@ -2,15 +2,46 @@
 
 ## 第一次用模板生成 PDF
 
-1. [下载模板 ZIP](https://github.com/fightingxiaoxiao/USTS-Thesis/archive/refs/heads/main.zip)，解压整个文件夹。首次使用时，Windows 用户安装完整版 [TeX Live](https://www.tug.org/texlive/windows.html)，macOS 用户安装 [MacTeX](https://www.tug.org/mactex/)。
-2. 找到 `demo.tex`，在它所在的文件夹打开终端。输入 `latexmk -xelatex demo.tex`，按回车。打开新生成的 `demo.pdf`，查看章标题“我的第一篇论文”。
-3. 运行 `latexmk -xelatex hello.tex`，打开 `hello.pdf`。用文本编辑器把 `hello.tex` 里的 `Hello, World!` 改成“你好，苏州科技大学！”，保存后再运行同一条命令。重新打开 PDF，看看正文是否已经换成中文。
+### 1. 下载模板
 
-**怎样在文件夹里打开终端？** Windows 用户在文件夹地址栏输入 `cmd`，按回车。macOS 用户打开“终端”，输入 `cd` 和一个空格，把文件夹拖进终端窗口，再按回车。
+[下载模板 ZIP](https://github.com/fightingxiaoxiao/USTS-Thesis/archive/refs/heads/main.zip)，解压整个文件夹。找到 `demo.tex`，保留同一文件夹里的其他文件。
+
+### 2. 配置 LaTeX 环境
+
+按自己的系统选择一项。已经装过的同学直接做下面的检查。
+
+- **Windows**　打开 [TeX Live 下载页](https://www.tug.org/texlive/windows.html#install)，下载并运行 `install-tl-windows.exe`。保留默认的完整安装方案，点击“安装”，联网等待安装完成。
+- **macOS**　打开 [MacTeX 下载页](https://www.tug.org/mactex/mactex-download.html)，下载并双击 `MacTeX.pkg`，按提示完成安装。
+
+Windows 用户按 Win + R，输入 `cmd`，按回车。macOS 用户按 Command + 空格键，搜索并打开“终端”。在新窗口中逐行输入下面的命令，每行按一次回车。
+
+~~~sh
+xelatex --version
+latexmk -v
+biber --version
+~~~
+
+依次看到 XeTeX、Latexmk 和 Biber 的版本信息，就可以开始编译了。如果找不到命令，先关闭窗口，重新打开后再试。如果仍有一条不能运行，检查是否完整安装，并尝试用 TeX Live Manager（Windows）或 TeX Live Utility（macOS）更新后重试。
+
+### 3. 编译示例文件
+
+Windows 用户在放着 `demo.tex` 的文件夹地址栏输入 `cmd`，按回车。macOS 用户在终端输入 `cd` 和一个空格，把这个文件夹拖进终端窗口，再按回车。
+
+~~~sh
+latexmk -xelatex demo.tex
+~~~
+
+打开新生成的 `demo.pdf`，查看章标题“我的第一篇论文”。如果提示找不到 `demo.tex`，请确认进入的是能直接看到这个文件的那一层文件夹。
+
+**可选的编辑器**　安装 [VS Code](https://code.visualstudio.com/download)，在左侧“扩展”中安装 James Yu 发布的 [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop)。打开包含 `demo.tex` 的整个文件夹，选中 `demo.tex`。从“查看”菜单打开“命令面板”，执行“构建 LaTeX 项目”，完成后再执行“查看 LaTeX PDF 文件”。模板已在 `.vscode/settings.json` 中配置好编译命令。
+
+### 4. 修改 Hello, World!
+
+运行 `latexmk -xelatex hello.tex`，打开 `hello.pdf`。用文本编辑器把 `hello.tex` 里的 `Hello, World!` 改成“你好，苏州科技大学！”，保存后再运行同一条命令。重新打开 PDF，看看正文是否已经换成中文。
 
 两个练习都跳过封面，页顶会显示“预览稿”。练习时保留全部文件，无需修改字体设置。
 
-打开根目录的 **showcase.pdf**，第 1 章在 PDF 第 6、7 页。独立展示包供练习和查阅。正式写论文时，可从上面的下载链接取得包含 `main.tex` 的完整写作模板。
+打开根目录的 **showcase.pdf**，第 1 章在 PDF 第 6 至 8 页。独立展示包供练习和查阅。正式写论文时，可从上面的下载链接取得包含 `main.tex` 的完整写作模板。
 
 ## 关于展示稿
 
@@ -33,13 +64,15 @@ latexmk -xelatex showcase.tex
 
 行内代码、选项名与取值、命令、文件路径和代码框中的西文使用 TeX Live 自带的等宽字体 Latin Modern Mono，设置在 `showcase/preamble.tex`。普通正文、标题和公式沿用文档类的字体。
 
+教学链接使用标准蓝（#0000FF），由 `showcase/colors.tex` 中的 `GuideLink` 单独控制。目录、正文交叉引用和文献保持黑色。
+
 蓝色教学框采用白底黑字和群青色圆角细框。标题嵌在框的左上方，文件路径嵌在右上方。代码行距为 15 磅，块前、块后各留 12 磅。连续代码块之间保留一份间距。框线颜色由 `showcase/colors.tex` 中的 `CodeRule` 指定。代码向下的补偿量由 `showcase/preamble.tex` 中的 `\GuideCodeShift` 指定，默认 1.5 磅。调整这两项不会改变框高。
 
 终端命令框右上方标明适用系统，其余代码框标明相对入口文件的路径。优先从对应文件直接复制，可避免从 PDF 复制时丢失反斜线、缩进或数学符号。一个代码框只显示局部行时，完整上下文也在该文件内。多个章节使用同一份代码分别完成展示和排版。
 
 | 章节 | 主要文件 | 用途 |
 |---|---|---|
-| 1 | demo.tex、hello.tex | 下载模板、编译示例、修改第一句话 |
+| 1 | demo.tex、hello.tex | 下载模板、配置 LaTeX 环境、编译示例、修改第一句话 |
 | 2 | showcase/chapters/structure.tex | 前置页、标题、脚注和交叉引用 |
 | 3 | showcase/snippets/residual.tex、metrics.tex、cases.tex、matrix.tex、align.tex | 独立公式、多行对齐、分段、矩阵与引用 |
 | 4 | showcase/snippets/insert.tex、panels.tex、subref.tex | 外部图片、子图、子图引用 |
@@ -63,17 +96,18 @@ latexmk -xelatex showcase.tex
 
 ### 展示稿配色
 
-展示稿只用群青和朱红两种强调色。配色集中在 `showcase/colors.tex`，仅用于本册的代码示例和图形。学校校名、封面、页眉、正文和表格沿用原模板样式。
+展示稿的教学链接、代码示例和图形配色集中在 `showcase/colors.tex`。学校校名、封面、页眉、正文和表格沿用原模板样式。
 
 | 颜色 | LaTeX 名称 | 用途 |
 |---|---|---|
+| 标准蓝 `#0000FF` | `GuideLink` | 教学超链接 |
 | 群青 `#153DA6` | `GuideBlue` | 代码框线、嵌题、命令、参考位置 |
 | 朱红 `#CC3218` | `GuideRed` | 采样位置与偏差 |
 | 黑、白、灰 | `black`、`white`、`CodePath`、`GuideGrid`、`GuideBand` | 文字、坐标轴、公共箭头、纸面、文件路径、网格和通过区间 |
 
 数据图里，参考位置用虚线，采样位置用实线和圆点。流程图和技术路线图的文字、边框、连线和箭头均为纯黑色。流程图用“是”和“否”标明分支，技术路线图用左右两列分别列出方法和结果。黑白打印时可按线型、标记和标签辨认。
 
-改色后请在 `showcase/art` 目录运行 `xelatex axis.tex` 更新图 4.1，再从根目录编译展示稿。流程图与技术路线图分别在 `showcase/art/flow.tex` 和 `showcase/art/route.tex` 内固定使用黑色，不随强调色变化。其余图形随正文编译。
+修改图中配色后请在 `showcase/art` 目录运行 `xelatex axis.tex` 更新图 4.1，再从根目录编译展示稿。流程图与技术路线图分别在 `showcase/art/flow.tex` 和 `showcase/art/route.tex` 内固定使用黑色，不随强调色变化。其余图形随正文编译。
 
 ### 展示图的线宽
 
