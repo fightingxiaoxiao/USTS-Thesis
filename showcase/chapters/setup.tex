@@ -45,7 +45,7 @@ LaTeX 是一种文档排版系统，常用于编写学术论文、专著和技�
 由于文件路径和排版参数分别指定，更换图片时只需修改路径，原有的宽度和对齐方式保持不变。若只需调整图宽，则可保留原路径，修改 \texttt{width} 的值。例如，按第\ref{sec:demo}节的方法编译 \texttt{photo.tex}，再将第 8 行的 \texttt{8cm} 改为 \texttt{6cm} 并重新编译。与\figref{fig:picture}中的结果相比，图片等比例缩小，仍保持水平居中。
 
 \clearpage
-除了调整单幅图片的大小，修订论文时还可能需要调整插图顺序。此时，题注和正文中的图号也应同步更新。为此，LaTeX 通过标签建立交叉引用。例如，\figref{fig:picture-latex}第 11 行用 \verb|\label{fig:lake}| 为湖景图指定了标签，正文中便可用 \verb|\figref{fig:lake}| 引用这幅图。复用第 6 至 12 行的代码插入其他图片时，除修改文件路径和图名外，还应为新图指定不同的标签。
+除了调整单幅图片的大小，修订论文时还可能需要调整插图顺序。此时，题注和正文中的图号也应同步更新。为此，LaTeX 通过标签建立交叉引用。例如，\figref{fig:picture-latex}第 11 行用 \verb|\label{fig:lake}| 为湖景图指定了标签，正文中便可用 \verb|\figref{fig:lake}|\footnote{\texttt{\textbackslash figref} 由本模板定义。在标准 LaTeX 中可写作“图\texttt{\textbackslash ref\{fig:lake\}}”，其中 \texttt{\textbackslash ref} 只生成编号。}引用这幅图。复用第 6 至 12 行的代码插入其他图片时，除修改文件路径和图名外，还应为新图指定不同的标签。
 
 与作者指定的标签不同，图号由程序根据插图顺序自动生成。以逐章编号为例，若在第二章的第一幅图之前新增一幅插图，原图的编号将由 2.1 变为 2.2。由于正文中的引用仍指向原图的标签，重新编译后，题注和各处引用的图号便会一并更新。表\ref{tab:editors}归纳了修改章名、更换图片和调整插图顺序对排版结果的影响。
 
