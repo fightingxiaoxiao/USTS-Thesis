@@ -208,6 +208,13 @@
 \setlength{\emergencystretch}{2em}
 \setlength\parskip{0pt}
 \setlength\parindent{24bp}
+% 脚注序号顶格，正文各行悬挂一字。较长的序号另留四分之一字间距。
+\renewcommand\@makefntext[1]{%
+  \setbox\@tempboxa\hbox{\@makefnmark}%
+  \parindent\z@
+  \leftskip=\glueexpr\wd\@tempboxa+.25em\relax
+  \ifdim\leftskip<1em \leftskip=1em\relax\fi
+  \noindent\llap{\hb@xt@\leftskip{\box\@tempboxa\hfil}}#1}
 \setcounter{tocdepth}{2}
 \setcounter{secnumdepth}{3}
 \providecommand\Ustarhint{}
