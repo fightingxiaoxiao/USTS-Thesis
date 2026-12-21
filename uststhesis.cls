@@ -7,7 +7,7 @@
 \SetupKeyvalOptions{family=USTS,prefix=usts@}
 \DeclareStringOption[word]{mode}
 \DeclareBoolOption[true]{cover}
-\DeclareBoolOption[true]{centertitle}
+\DeclareBoolOption[false]{centertitle}
 \DeclareBoolOption[true]{vectorlogo}
 \DeclareStringOption[strict]{fonts}
 \DeclareStringOption[chapter]{numbering}

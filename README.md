@@ -112,7 +112,7 @@ latexmk -xelatex main.tex
 
 ~~~latex
 \documentclass[mode=word,cover=true,fonts=strict,numbering=chapter,
-               bibyear=2025,vectorlogo=true,centertitle=true,wordmark=mac]{uststhesis}
+               bibyear=2025,vectorlogo=true,centertitle=false,wordmark=mac]{uststhesis}
 ~~~
 
 | 选项 | 默认值 | 其他可选值 |
@@ -122,7 +122,7 @@ latexmk -xelatex main.tex
 | fonts | strict，缺字体停止 | preview，按需用替代字体，每页标记预览 |
 | numbering | chapter，分章计数 | global，全篇连续。图、表、公式各自计数 |
 | bibyear | 2025 | 2015 或 1987 |
-| centertitle | true，封面题名每行按纸张中线居中 | false，按 Word 封面右侧题名栏居中 |
+| centertitle | false，按 Word 封面右侧题名栏居中 | true，封面题名每行按纸张中线居中 |
 | vectorlogo | true，使用随模板提供的新版矢量手写校名 | false，改用 wordmark 指定的字体 |
 | wordmark | mac，使用 macOS Word 实际导出的 Arial Unicode MS | original 选用 Word 文件指定的方正新舒体简体，shuti 选用方正舒体。仅在 vectorlogo=false 时生效 |
 
@@ -140,7 +140,7 @@ cohort 填年级，grade 填成绩，可留空。coadvisor 填第二位指导教
 
 ### 封面长题目与双导师
 
-封面默认按纸张中线排列题名。若需沿用 Word 表格的对齐方式，将文档类选项改为 `centertitle=false`。此开关只影响封面题名，不移动横线或“题目”栏。11 位学号采用 15 磅 Times New Roman，数字宽度缩至 80%，边框保持原尺寸。
+封面题名默认在 Word 题名栏内居中。若需按纸张中线居中，将文档类选项改为 `centertitle=true`。此开关只影响封面题名，不移动横线或“题目”栏。11 位学号采用 15 磅 Times New Roman，数字宽度缩至 80%，边框保持原尺寸。
 
 短题目在第一行居中，长题目自动换行。需要按语义断行时，在 main.tex 已有的 \thesissetup 中按下例填写对应字段。题名只写一次，`\\` 仅作用于封面，摘要标题自动排版，PDF 标题保留完整文字。
 
