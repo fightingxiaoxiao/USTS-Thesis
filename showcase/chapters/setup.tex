@@ -1,11 +1,11 @@
 % !TeX root = ../../showcase.tex
 \chapter{LaTeX 排版基础}\label{ch:setup}
 \section{LaTeX 简介}\label{sec:intro}
-LaTeX 是一种文档排版系统，常用于编写学术论文、专著和技术报告。它将文档结构与排版格式分开处理。作者用命令标明章节层次、图表和引用关系，模板统一规定各类内容的格式。对于篇幅较长、需要反复修订的论文，这种方式便于保持全文格式一致。
+LaTeX 是一种文档排版系统，常用于编写学术论文、专著和技术报告。它将文档结构与排版格式分开处理。写作时，作者用命令标明章节层次、图表和引用关系，模板则统一规定各类内容的格式。对于篇幅较长、需要反复修订的论文，这种分工有助于保持全文格式一致。
 
-在论文写作中，Word 采用“所见即所得”的编辑方式，作者可直接在页面上查看排版效果。使用 LaTeX 时，作者将正文和排版命令写入扩展名为 \texttt{.tex} 的源文件。程序读取源文件，按模板排版并生成 PDF，这一过程称为编译。文稿修订后，重新编译即可更新目录、图表编号和交叉引用。
+在 Word 中撰写论文时，作者可以直接在页面上编辑文字，随即看到排版效果，这就是“所见即所得”。而在使用 LaTeX 时，作者先将正文和排版命令写入扩展名为 \texttt{.tex} 的源文件，再由程序按模板排版并生成 PDF，这一过程称为编译。文稿修订后，重新编译即可更新目录、图表编号和交叉引用。
 
-以章标题的排版为例。图\ref{fig:editing}（\subref{fig:editing-word}）中，选中第一行并应用 Word“开始”选项卡中的“标题 1”样式，即可按预设的字体、字号和对齐方式排版。在图\ref{fig:editing}（\subref{fig:editing-latex}）所示的源文件中，第 4 行的 \cmd{chapter} 命令标明新章的起始位置，花括号内只需填写章名。编译时，模板统一设置各章标题的格式，并按章节顺序自动编号。
+以章标题为例，在 Word 中选中第一行，应用“开始”选项卡中的“标题 1”样式，即可得到图\ref{fig:editing}（\subref{fig:editing-word}）所示的排版效果。在 LaTeX 中，则用 \cmd{chapter} 命令开始新的一章，如图\ref{fig:editing}（\subref{fig:editing-latex}）第 4 行所示。作者只需在花括号内填写章名，模板便会在编译时自动编号，并统一设置标题的字体、字号和对齐方式。
 
 \begin{figure}[htbp]
   \centering
@@ -23,9 +23,9 @@ LaTeX 是一种文档排版系统，常用于编写学术论文、专著和技�
 \end{figure}
 
 \clearpage
-插图排版时，除图片本身外，还需确定图幅大小、对齐方式和题注位置。图\ref{fig:picture}中的“湖畔日出”宽 8 厘米，水平居中，图号和图名位于图片下方。在 Word 中，可通过“插入”选项卡中的“图片”按钮插入 \texttt{showcase/art} 文件夹中的 \texttt{lake.png}。如图\ref{fig:picture}（\subref{fig:picture-word}）所示，在“图片格式”中设置宽度，将图片设为“嵌入型”，并将所在段落居中。右键单击图片，选择“插入题注”，即可填写图名。
+章标题通常采用统一的格式，而插图的宽度和对齐方式往往需要单独设置。以图\ref{fig:picture}中的“湖畔日出”为例，图片宽 8 厘米，水平居中，图号和图名位于图片下方。在 Word 中，可从“插入”选项卡选择“图片”，载入 \texttt{showcase/art} 文件夹中的 \texttt{lake.png}，再按图\ref{fig:picture}（\subref{fig:picture-word}）所示在“图片格式”中设置图宽。将图片设为“嵌入型”并将所在段落居中后，右键单击图片，选择“插入题注”并填写图名。
 
-图\ref{fig:picture}（\subref{fig:picture-latex}）给出了 \texttt{photo.tex} 中对应的插图代码。第 7 行用 \cmd{centering} 使图片水平居中，第 8、9 行用 \cmd{includegraphics} 载入图片。方括号中的 \texttt{width=8cm} 指定图宽，花括号内填写文件路径。第 10 行用 \cmd{caption} 设置图名，图号由模板自动生成。
+使用 LaTeX 时，可将这些设置直接写入源文件。图\ref{fig:picture}（\subref{fig:picture-latex}）所示的代码取自 \texttt{photo.tex}。第 7 行用 \cmd{centering} 使图片水平居中，第 8、9 行用 \cmd{includegraphics} 载入图片。其中，方括号内的 \texttt{width=8cm} 指定图宽，花括号内填写文件路径。第 10 行用 \cmd{caption} 设置图名，图号由模板自动生成。
 
 \begin{figure}[htbp]
   \centering
@@ -42,12 +42,12 @@ LaTeX 是一种文档排版系统，常用于编写学术论文、专著和技�
   \caption{插入图片并设置格式}\label{fig:picture}
 \end{figure}
 
-图片的文件路径和排版参数可以分别修改。更换图片时，只需修改路径，原有的宽度和对齐方式保持不变。若要调整图宽，可按第\ref{sec:demo}节的方法编译 \texttt{photo.tex}，将第 8 行的 \texttt{8cm} 改为 \texttt{6cm} 后重新编译。与图\ref{fig:picture}中的结果相比，图片等比例缩小，仍保持水平居中。
+由于文件路径和排版参数分别指定，更换图片时只需修改路径，原有的宽度和对齐方式保持不变。若只需调整图宽，则可保留原路径，修改 \texttt{width} 的值。例如，按第\ref{sec:demo}节的方法编译 \texttt{photo.tex}，再将第 8 行的 \texttt{8cm} 改为 \texttt{6cm} 并重新编译。与图\ref{fig:picture}中的结果相比，图片等比例缩小，仍保持水平居中。
 
 \clearpage
-正文中的图号应与插图题注中的编号保持一致。LaTeX 通过标签建立两者之间的交叉引用关系。图\ref{fig:picture}（\subref{fig:picture-latex}）第 11 行的 \verb|\label{fig:lake}| 为湖景图指定了唯一的标签。正文中每次引用这幅图时，均可用 \verb|\ref{fig:lake}| 获取当前图号。插入其他图片时，可复用第 6 至 12 行的代码，分别修改文件路径、图名和标签。
+除了调整单幅图片的大小，修订论文时还可能需要调整插图顺序。此时，题注和正文中的图号也应同步更新。为此，LaTeX 通过标签建立交叉引用。例如，图\ref{fig:picture}（\subref{fig:picture-latex}）第 11 行用 \verb|\label{fig:lake}| 为湖景图指定了标签，正文中便可用 \verb|\ref{fig:lake}| 引用该图的编号。复用第 6 至 12 行的代码插入其他图片时，除修改文件路径和图名外，还应为新图指定不同的标签。
 
-标签由作者指定，图号由程序根据插图顺序生成。采用逐章编号时，若在第二章的第一幅图之前新增一幅插图，原图的编号将由 2.1 变为 2.2，标签保持不变。重新编译后，原图的题注和正文中所有引用该标签的图号同步更新，无需逐处修改。表\ref{tab:editors}归纳了修改章名、更换图片和调整插图顺序对排版结果的影响。
+与作者指定的标签不同，图号由程序根据插图顺序自动生成。以逐章编号为例，若在第二章的第一幅图之前新增一幅插图，原图的编号将由 2.1 变为 2.2。由于正文中的引用仍指向原图的标签，重新编译后，题注和各处引用的图号便会一并更新。表\ref{tab:editors}归纳了修改章名、更换图片和调整插图顺序对排版结果的影响。
 
 \begin{table}[htbp]
   \centering
