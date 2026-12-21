@@ -18,10 +18,10 @@
 % 代码块的留白独立于论文正文，连续代码块之间只取较大的间距。
 \newsavebox{\GuideCodeBody}
 \newcommand{\GuideCodeLabel}[1]{\texttt{#1}}
-\newcommand{\terminalcommand}[1]{%
+\newcommand{\terminalcommand}[2][Windows / macOS]{%
   \begingroup
-  \renewcommand{\GuideCodeLabel}[1]{Windows / macOS}%
-  \codefile{在终端运行}{showcase/snippets/#1.txt}%
+  \renewcommand{\GuideCodeLabel}[1]{#1}%
+  \codefile{在终端运行}{showcase/snippets/#2.txt}%
   \endgroup}
 \newcommand{\codefile}[3][]{%
   \par\addvspace{12bp}\noindent

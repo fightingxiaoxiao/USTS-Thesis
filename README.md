@@ -6,16 +6,44 @@
 
 ### 1. 下载模板
 
-[下载模板 ZIP](https://github.com/fightingxiaoxiao/USTS-Thesis/archive/refs/heads/main.zip)，解压整个文件夹。找到 `demo.tex`，保留同一文件夹里的其他文件。
+[项目主页](https://github.com/fightingxiaoxiao/USTS-Thesis)　|　[GitHub 直连下载](https://codeload.github.com/fightingxiaoxiao/USTS-Thesis/zip/refs/heads/main)
+
+打开项目主页，点击 `Code`，选择 `Download ZIP`。如果主页打不开，试试第二个链接，它直接访问 GitHub 的文件下载服务。如果下载域名也打不开，可换用手机热点，或用老师发的压缩包。解压整个文件夹，找到同时放有 `demo.tex` 和 `install` 文件夹的目录，保留其他文件。
 
 ### 2. 配置 LaTeX 环境
 
-按自己的系统选择一项。已经装过的同学直接做下面的检查。
+首次安装时，只选自己系统对应的一种方法。已经装过 LaTeX 的同学直接检查版本。
 
-- **Windows**　打开 [TeX Live 下载页](https://www.tug.org/texlive/windows.html#install)，下载并运行 `install-tl-windows.exe`。保留默认的完整安装方案，点击“安装”，联网等待安装完成。
-- **macOS**　打开 [MacTeX 下载页](https://www.tug.org/mactex/mactex-download.html)，下载并双击 `MacTeX.pkg`，按提示完成安装。
+#### 一条命令安装
 
-Windows 用户按 Win + R，输入 `cmd`，按回车。macOS 用户按 Command + 空格键，搜索并打开“终端”。在新窗口中逐行输入下面的命令，每行按一次回车。
+使用随模板提供的脚本，从[清华大学 TUNA 镜像站](https://mirrors.tuna.tsinghua.edu.cn/help/CTAN/)下载完整发行版。无需安装 Git、Chocolatey 或 Homebrew。请留出足够的磁盘空间，保持联网，等安装结束再关窗口。
+
+**Windows**　在放着 `demo.tex` 的文件夹地址栏输入 `cmd`，按回车。复制下面这行命令到新窗口，按回车。
+
+~~~bat
+install\windows.cmd
+~~~
+
+脚本使用 Windows 自带的 curl、PowerShell 和 tar，校验安装程序后，再从同一个清华镜像安装完整 TeX Live。旧版 Windows 缺少这些命令或网络不稳定时，建议使用下面的 ISO 安装方法。
+
+**macOS**　按 Command + 空格键，搜索并打开“终端”。输入 `cd` 和一个空格，把含有 `demo.tex` 的文件夹拖进窗口，按回车。再运行下面的命令。
+
+~~~sh
+bash install/macos.sh
+~~~
+
+脚本下载完整的 MacTeX 安装包，检查 SHA-512 和安装包签名。确认来源后，按提示输入 Mac 管理员密码并按回车。输入时屏幕上不会显示字符。
+
+两个脚本检测到已有 XeLaTeX 时会跳过安装。如果校验失败，请稍后重试或改用手动安装。
+
+#### 手动安装
+
+- **Windows**　从[清华镜像](https://mirrors.tuna.tsinghua.edu.cn/CTAN/systems/texlive/Images/)下载 `texlive.iso`，双击打开，在虚拟光驱里运行 `install-tl-windows.bat`。保留默认的完整安装选项，点击“安装”。下载完成后可离线安装。也可使用 [TeX Live 官方安装程序](https://www.tug.org/texlive/windows.html#install)。
+- **macOS**　从[清华镜像下载 MacTeX.pkg](https://mirrors.tuna.tsinghua.edu.cn/CTAN/systems/mac/mactex/MacTeX.pkg)，双击后按提示完成安装。也可使用 [MacTeX 官方下载页](https://www.tug.org/mactex/mactex-download.html)。
+
+#### 检查安装结果
+
+安装完成后，关闭原来的窗口。Windows 用户按 Win + R，输入 `cmd`，按回车。macOS 用户按 Command + 空格键，搜索并打开“终端”。在新窗口中逐行输入下面的命令，每行按一次回车。
 
 ~~~sh
 xelatex --version
