@@ -6,7 +6,7 @@
 
 LaTeX 是一种文档排版系统。在 Word 里，可以直接在页面上修改文字、查看版式。用 LaTeX 时，在 `.tex` 文件里写正文，用命令标明标题、公式等内容，再编译生成 PDF。
 
-在 Word 的“开始”选项卡中，先从“样式”组选择“标题 1”或“正文”。右键单击相应样式并选择“修改”，再用“格式”菜单里的“字体”和“段落”统一调整。展示稿第 6 页的图 1.1 标出了两处示例及其设置。图中的 PDF 只显示正文区域，实际练习页保留页眉和预览标记。
+在 Word 中输入章标题和正文，选中第一行，再在“开始”选项卡中单击“标题 1”，即可在原页看到排版效果。展示稿第 6 页的图 1.1 演示了这一操作。示例已将“标题 1”设为黑体、小三、加粗、居中。右键单击样式并选择“修改”，即可通过“格式”菜单设置字体和段落。图中的 PDF 只显示正文区域，实际练习页保留页眉和预览标记。
 
 | 写作任务 | Word | LaTeX（本模板） |
 |---|---|---|
@@ -140,10 +140,11 @@ latexmk -xelatex showcase.tex
 
 ### 图 1.1 的界面示意图
 
-两幅子图分别取自 `showcase/art/editing.pdf` 的第 1 页（Word）和第 2 页（LaTeX）。子图题和总图题在 `showcase/chapters/setup.tex` 中设置。日常写作无需重建插图。若需调整标注，请进入 `showcase/art/editing`，修改 `editing.tex` 并运行 `xelatex -output-directory=.. editing.tex`。返回项目根目录后重新编译展示稿。
+两幅子图分别取自 `showcase/art/editing.pdf` 的第 1 页（Word）和第 2 页（LaTeX）。子图题和总图题在 `showcase/chapters/setup.tex` 中设置。日常写作无需重建插图。若需调整界面，请进入 `showcase/art/editing`，修改 `editing.tex` 并运行 `xelatex -output-directory=.. editing.tex`。返回项目根目录后重新编译展示稿。
 
-- Word 和 PDF 窗口分别嵌入 `word-body.pdf` 和 `latex-body.pdf`。两份素材取自 Word 导出稿和 `demo.tex` 的编译稿，只保留章标题和首段。界面控件和编号用 TikZ 绘制，实际按钮位置可能因版本而异。
-- 源码窗口按六行练习文件绘制。若更换练习内容，请同步更新图中的代码行、两份内页及编号位置。重绘时使用 Arial、微软雅黑、宋体、Times New Roman 和 Menlo 或 Consolas。
+- Word 和 PDF 窗口分别嵌入 `word-body.pdf` 和 `latex-body.pdf`。两份素材取自 Word 导出稿和 `demo.tex` 的编译稿，只保留章标题和首段。左上图的选区和功能区用 TikZ 绘制，左下图给出选用预设样式后的实际排版效果。不同 Word 版本的控件位置可能略有差异。
+- 源码窗口按六行练习文件绘制。若更换练习内容，请同步更新图中的代码行、选中文字和两份内页。重绘时使用 Arial、微软雅黑、宋体、Times New Roman 和 Menlo 或 Consolas。
+- 窗口图标分别取自 [Microsoft Office CDN 的 Word 图标](https://res.cdn.office.net/files/fabric-cdn-prod_20230815.002/assets/brand-icons/product/svg/word_48x1.svg) 和 [Adobe 官网的 Acrobat 图标](https://www.adobe.com/federal/assets/svgs/acrobat-pro.svg)。用 CairoSVG 将原图转为矢量 PDF，保留原色和比例。两图只用于标识示意窗口中的应用程序。
 - 工具栏部分图标取自 [Microsoft Codicons](https://github.com/microsoft/vscode-codicons)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。`icons.tex` 以矢量路径保存轮廓，图中调整了尺寸和颜色。
 
 ### 展示稿配色

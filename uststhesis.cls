@@ -235,10 +235,14 @@
 }
 \ExplSyntaxOff
 \def\Uchapfmt{\xeCJKsetup{CJKecglue={\hskip 0pt}}\centering\Ublack\Usize{15}{31.2}}
+% 仅为普通章号恢复目录中的四分之一字间距，章名内部和附录仍按原规则。
+% 教学复现稿保留原始 DOC 里紧排的章号。
+\newcommand\Uchapnumberfmt{\ifusts@teaching\else
+  \xeCJKsetup{CJKecglue={\hskip .25em\relax}}\fi}
 \def\Usecfmt{\raggedright\Ublack\Usize{14}{23.4}}
 \def\Usubfmt{\raggedright\Ublack\Usize{12}{23.4}}
 \ctexset{
- chapter={name={第,章},number=\arabic{chapter},aftername=\hspace{7.5bp},
+ chapter={name={第,章},nameformat=\Uchapnumberfmt,number=\arabic{chapter},aftername=\hspace{7.5bp},
   format=\Uchapfmt,beforeskip=16.2bp,afterskip=25.6bp,fixskip=true,afterindent=true},
  section={format=\Usecfmt,beforeskip=4.3bp,afterskip=3.4bp,afterindent=true,nameformat=\Uspacednumber{0pt}{15bp},aftername={}},
  subsection={format=\Usubfmt,beforeskip=0pt,afterskip=0pt,afterindent=true,nameformat=\Uspacednumber{0pt}{12bp},aftername={}},
@@ -257,7 +261,7 @@
 \newcommand\Ubackspacing{\ctexset{chapter/beforeskip=8.4bp,chapter/afterskip=23.2bp}}
 % 附录目录自行输出字母和标题，避免叠加普通章的编号留白。
 \newcommand\Uappsettings{%
- \ctexset{chapter/aftername=\Uappgap,
+ \ctexset{chapter/nameformat={},chapter/aftername=\Uappgap,
   chapter/tocline={\CTEXifname{\CTEXthechapter\Uappgap}{}##2}}}
 \AddToHook{cmd/appendix/after}{\Uappsettings\ifusts@spec
  \ctexset{chapter/beforeskip=16.2bp,chapter/afterskip=25.6bp}%

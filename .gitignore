@@ -28,6 +28,8 @@
 !/showcase/art/editing.pdf
 !/showcase/art/editing/word-body.pdf
 !/showcase/art/editing/latex-body.pdf
+!/showcase/art/editing/word-icon.pdf
+!/showcase/art/editing/acrobat-icon.pdf
 *.zip
 !/vendor/biblatex-gb7714-2015.zip
 .DS_Store
