@@ -47,21 +47,7 @@ LaTeX 是一种文档排版系统，常用于编写学术论文、专著和技�
 \clearpage
 除了调整单幅图片的大小，修订论文时还可能需要调整插图顺序。此时，题注和正文中的图号也应同步更新。为此，LaTeX 通过标签建立交叉引用。例如，\figref{fig:picture-latex}第 11 行用 \verb|\label{fig:lake}| 为湖景图指定了标签，正文中便可用 \verb|\figref{fig:lake}|\footnote{\texttt{\textbackslash figref} 由本模板定义。在标准 LaTeX 中可写作“图\texttt{\textbackslash ref\{fig:lake\}}”，其中 \texttt{\textbackslash ref} 只生成编号。}引用这幅图。复用第 6 至 12 行的代码插入其他图片时，除修改文件路径和图名外，还应为新图指定不同的标签。
 
-与作者指定的标签不同，图号由程序根据插图顺序自动生成。以逐章编号为例，若在第二章的第一幅图之前新增一幅插图，原图的编号将由 2.1 变为 2.2。由于正文中的引用仍指向原图的标签，重新编译后，题注和各处引用的图号便会一并更新。表\ref{tab:editors}归纳了修改章名、更换图片和调整插图顺序对排版结果的影响。
-
-\begin{table}[htbp]
-  \centering
-  \caption{修改源文件后重新编译的效果}\label{tab:editors}
-  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-    \toprule
-    写作任务 & 源文件中的操作 & 重新编译后的结果 \\
-    \midrule
-    修改章名 & 改写 \cmd{chapter} 中的章名 & 章标题和目录同步更新 \\
-    更换图片 & 修改图片文件的路径 & 保留指定的宽度和对齐方式 \\
-    调整图序 & 移动整个 \texttt{figure} 环境 & 图号和交叉引用同步更新 \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+与作者指定的标签不同，图号由程序根据插图顺序自动生成。以逐章编号为例，若在第二章的第一幅图之前新增一幅插图，原图的编号将由 2.1 变为 2.2。由于正文中的引用仍指向原图的标签，重新编译后，题注和各处引用的图号便会一并更新。因此，对于章节层次较多、图表引用频繁且需要反复修订的学术论文，LaTeX 能够有效减少格式调整和编号维护的工作量。
 
 \section{下载模板}
 点击\guidelink{https://codeload.github.com/fightingxiaoxiao/USTS-Thesis/zip/refs/heads/main}{直接下载 ZIP}，也可在\guidelink{https://github.com/fightingxiaoxiao/USTS-Thesis}{项目主页}点击 \texttt{Code}，选择 \texttt{Download ZIP}。如果校园网打不开下载链接，可换用手机热点，或用老师发的压缩包。
